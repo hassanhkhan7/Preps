@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSA Physiotherapy License Exam — Full Practice Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+:root{--bg:#060d1a;--surf:#0d1626;--surf2:#121e30;--surf3:#162235;--border:#1c2e45;--accent:#00d4aa;--accent2:#3b82f6;--accent3:#a78bfa;--danger:#f87171;--success:#4ade80;--warn:#fbbf24;--text:#e2e8f0;--muted:#64748b;--card:#0f1d30}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.screen{display:none}.screen.active{display:block}
+/* ===== HOME ===== */
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;background:radial-gradient(ellipse 80% 60% at 20% 10%,#0a2040 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 90%,#0a1a35 0%,transparent 70%)}
+.badge{background:linear-gradient(135deg,#00d4aa18,#3b82f618);border:1px solid var(--accent);color:var(--accent);font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:999px;margin-bottom:1.5rem}
+.home-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;text-align:center;line-height:1.1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.8rem}
+.home-sub{color:var(--muted);font-size:.9rem;text-align:center;max-width:520px;line-height:1.7;margin-bottom:2rem}
+.stats-row{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center}
+.stat-box{text-align:center;background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.3rem;min-width:110px}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--accent)}
+.stat-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+.section-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.7rem;align-self:flex-start;max-width:800px;width:100%}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;max-width:800px;width:100%;margin-bottom:1.5rem}
+.mode-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:1.2rem;cursor:pointer;transition:all .2s;text-align:left}
+.mode-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 24px #00d4aa15}
+.mode-card.selected{border-color:var(--accent);background:linear-gradient(135deg,#00d4aa0d,#3b82f608)}
+.mode-icon{font-size:1.4rem;margin-bottom:.5rem}
+.mode-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.2rem}
+.mode-desc{font-size:.74rem;color:var(--muted);line-height:1.5}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;max-width:800px;width:100%;margin-bottom:1.2rem}
+.filter-btn{background:var(--surf);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.74rem;padding:.35rem .9rem;border-radius:999px;cursor:pointer;transition:all .18s}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600}
+.count-row{display:flex;align-items:center;gap:.9rem;margin-bottom:1.8rem}
+.count-row label{font-size:.82rem;color:var(--muted)}
+.count-row input[type=range]{accent-color:var(--accent);width:160px}
+.count-val{font-family:'Syne',sans-serif;font-weight:700;color:var(--accent);min-width:2.5rem}
+.btn-start{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;padding:.85rem 3rem;border:none;border-radius:999px;cursor:pointer;transition:all .2s;letter-spacing:.04em;box-shadow:0 4px 20px #00d4aa35}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 28px #00d4aa50}
+/* ===== QUIZ ===== */
+#quiz{min-height:100vh;padding:1.2rem;max-width:860px;margin:0 auto}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;gap:.8rem;flex-wrap:wrap}
+.quiz-meta{font-size:.78rem;color:var(--muted);font-family:'Syne',sans-serif;font-weight:600;white-space:nowrap}
+.progress-wrap{flex:1;min-width:120px;background:var(--border);border-radius:999px;height:5px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s ease;border-radius:999px}
+.timer{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:.3rem .8rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--warn);min-width:52px;text-align:center;transition:color .3s}
+.timer.urgent{color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.cat-tag{display:inline-block;background:var(--accent2)1a;border:1px solid var(--accent2)33;color:var(--accent2);font-size:.66rem;padding:.18rem .65rem;border-radius:999px;font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.q-num{font-size:.72rem;color:var(--muted);margin-bottom:.4rem;font-family:'Syne',sans-serif}
+.q-text{font-size:1.05rem;font-weight:500;line-height:1.75;margin-bottom:1.3rem;color:var(--text)}
+.opts{display:grid;gap:.6rem;margin-bottom:1.3rem}
+.opt{background:var(--surf);border:1.5px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;padding:.78rem 1.1rem;border-radius:10px;text-align:left;cursor:pointer;transition:all .18s;display:flex;align-items:flex-start;gap:.75rem;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent2);background:var(--surf2)}
+.opt-ltr{background:var(--border);color:var(--muted);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;flex-shrink:0;transition:all .18s;margin-top:1px}
+.opt.selected{border-color:var(--accent2);background:#3b82f612}
+.opt.selected .opt-ltr{background:var(--accent2);color:#fff}
+.opt.correct{border-color:var(--success);background:#4ade8012}
+.opt.correct .opt-ltr{background:var(--success);color:#000}
+.opt.wrong{border-color:var(--danger);background:#f8717112}
+.opt.wrong .opt-ltr{background:var(--danger);color:#fff}
+.opt:disabled{cursor:default}
+.exp-box{background:var(--surf2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:.9rem 1.1rem;font-size:.84rem;color:#94a3b8;line-height:1.65;margin-bottom:1.3rem;display:none}
+.exp-box.show{display:block}
+.quiz-actions{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{font-family:'Syne',sans-serif;font-weight:600;font-size:.86rem;padding:.65rem 1.6rem;border:none;border-radius:8px;cursor:pointer;transition:all .18s;letter-spacing:.03em}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;box-shadow:0 3px 12px #00d4aa28}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--muted);color:var(--text)}
+.bm-btn{background:none;border:1px solid var(--border);color:var(--muted);font-size:.9rem;width:36px;height:36px;border-radius:8px;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center}
+.bm-btn.bm{color:var(--warn);border-color:var(--warn)}
+.fb{font-size:.82rem;color:var(--muted)}
+/* ===== RESULTS ===== */
+#results{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1.2rem;max-width:880px;margin:0 auto}
+.score-ring{position:relative;width:130px;height:130px;margin:1.5rem 0}
+.score-ring svg{transform:rotate(-90deg);width:130px;height:130px}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:9}
+.ring-fill{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352;transition:stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)}
+.score-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.score-pct{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;line-height:1}
+.score-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.grade-text{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:.4rem;text-align:center}
+.grade-sub{color:var(--muted);font-size:.85rem;margin-bottom:1.8rem;text-align:center}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;width:100%;max-width:460px;margin-bottom:1.8rem}
+.res-stat{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:.9rem;text-align:center}
+.res-stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:.2rem}
+.res-stat-l{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.cat-bd{width:100%;max-width:500px;margin-bottom:1.8rem}
+.cat-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.cat-nm{font-size:.75rem;color:var(--muted);width:150px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-bw{flex:1;height:7px;background:var(--border);border-radius:999px;overflow:hidden}
+.cat-bf{height:100%;border-radius:999px;transition:width 1s ease}
+.cat-pc{font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;min-width:34px;text-align:right}
+.rev-sec{width:100%;max-width:740px;margin-bottom:1.8rem}
+.rev-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.rev-item{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.6rem}
+.rev-hdr{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:.3rem}
+.rev-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:.35rem}
+.rev-q{font-size:.85rem;color:var(--text);line-height:1.5}
+.rev-ans{font-size:.76rem;color:var(--muted);margin-top:.3rem;padding-left:1.3rem}
+.rev-ans span{color:var(--success);font-weight:600}
+.res-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}
+/* Toast */
+.toast{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%) translateY(60px);background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:.65rem 1.4rem;font-size:.82rem;color:var(--text);z-index:999;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* Modal */
+.modal-ov{display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center}
+.modal-ov.show{display:flex}
+.modal-box{background:var(--surf);border:1px solid var(--border);border-radius:16px;padding:1.8rem;max-width:500px;width:90%;max-height:82vh;overflow-y:auto}
+.modal-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1.1rem}
+@media(max-width:600px){.res-grid{grid-template-columns:repeat(2,1fr)}.quiz-actions{justify-content:center}.mode-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="badge">🇸🇦 SCFHS · Physiotherapy License Preparation</div>
+  <h1 class="home-title">KSA Physiotherapy<br>License Exam</h1>
+  <p class="home-sub">Complete practice platform with 400+ real exam questions from all 5 Pearson files, organized across 12 clinical domains.</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="qs-stat">400+</div><div class="stat-label">Questions</div></div>
+    <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Topics</div></div>
+    <div class="stat-box"><div class="stat-num" id="best-stat">—</div><div class="stat-label">Best Score</div></div>
+    <div class="stat-box"><div class="stat-num" id="att-stat">0</div><div class="stat-label">Attempts</div></div>
+  </div>
+
+  <div class="section-label">📌 Study Mode</div>
+  <div class="mode-grid">
+    <div class="mode-card selected" data-mode="practice" onclick="selectMode(this,'practice')">
+      <div class="mode-icon">📝</div><div class="mode-name">Practice</div>
+      <div class="mode-desc">See correct answer & explanation after each question.</div>
+    </div>
+    <div class="mode-card" data-mode="exam" onclick="selectMode(this,'exam')">
+      <div class="mode-icon">⏱️</div><div class="mode-name">Exam Mode</div>
+      <div class="mode-desc">Timed. No feedback until end. Simulates real exam.</div>
+    </div>
+    <div class="mode-card" data-mode="flash" onclick="selectMode(this,'flash')">
+      <div class="mode-icon">⚡</div><div class="mode-name">Flash Quiz</div>
+      <div class="mode-desc">10 random Qs, 30 sec each. Quick knowledge check.</div>
+    </div>
+    <div class="mode-card" data-mode="bookmarks" onclick="selectMode(this,'bookmarks')">
+      <div class="mode-icon">🔖</div><div class="mode-name">Bookmarks</div>
+      <div class="mode-desc">Only your bookmarked questions.</div>
+    </div>
+  </div>
+
+  <div class="section-label">🏷️ Filter by Topic</div>
+  <div class="filter-row" id="filter-row">
+    <button class="filter-btn active" data-cat="all" onclick="filterCat(this)">All Topics</button>
+    <button class="filter-btn" data-cat="Musculoskeletal" onclick="filterCat(this)">Musculoskeletal</button>
+    <button class="filter-btn" data-cat="Neurology" onclick="filterCat(this)">Neurology</button>
+    <button class="filter-btn" data-cat="Cardiopulmonary" onclick="filterCat(this)">Cardiopulmonary</button>
+    <button class="filter-btn" data-cat="Electrotherapy" onclick="filterCat(this)">Electrotherapy</button>
+    <button class="filter-btn" data-cat="Pediatrics" onclick="filterCat(this)">Pediatrics</button>
+    <button class="filter-btn" data-cat="Gait & Biomechanics" onclick="filterCat(this)">Gait & Biomechanics</button>
+    <button class="filter-btn" data-cat="Women's Health" onclick="filterCat(this)">Women's Health</button>
+    <button class="filter-btn" data-cat="ICF & Ethics" onclick="filterCat(this)">ICF & Ethics</button>
+    <button class="filter-btn" data-cat="Pathology" onclick="filterCat(this)">Pathology</button>
+    <button class="filter-btn" data-cat="SCI & Rehab" onclick="filterCat(this)">SCI & Rehab</button>
+    <button class="filter-btn" data-cat="Sports & Ortho" onclick="filterCat(this)">Sports & Ortho</button>
+    <button class="filter-btn" data-cat="Anatomy & Physiology" onclick="filterCat(this)">Anatomy & Physiology</button>
+  </div>
+
+  <div class="count-row">
+    <label>Questions per session:</label>
+    <input type="range" id="q-count" min="5" max="75" value="25" step="5" oninput="document.getElementById('qcv').textContent=this.value">
+    <span class="count-val" id="qcv">25</span>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">Start Session →</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <span class="quiz-meta" id="qcounter">Q 1 / 25</span>
+    <div class="progress-wrap"><div class="progress-fill" id="pfill" style="width:4%"></div></div>
+    <div class="timer" id="timer-disp">—</div>
+    <button class="bm-btn" id="bm-btn" onclick="toggleBM()" title="Bookmark">🔖</button>
+    <button class="btn btn-ghost" style="padding:.45rem .9rem;font-size:.76rem" onclick="endEarly()">End</button>
+  </div>
+  <div class="cat-tag" id="ctag">Topic</div>
+  <div class="q-num" id="qnuml"></div>
+  <div class="q-text" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div class="exp-box" id="expbox"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-ghost" id="prev-btn" onclick="prevQ()">← Prev</button>
+    <div class="fb" id="fb"></div>
+    <button class="btn btn-primary" id="next-btn" onclick="nextQ()">Next →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="badge" id="res-badge">Session Complete</div>
+  <div class="grade-text" id="grade-text"></div>
+  <div class="grade-sub" id="grade-sub"></div>
+  <div class="score-ring">
+    <svg viewBox="0 0 130 130"><circle class="ring-bg" cx="65" cy="65" r="56"/><circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="56" stroke="url(#rg)"/><defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs></svg>
+    <div class="score-text"><div class="score-pct" id="spct">0%</div><div class="score-lbl">Score</div></div>
+  </div>
+  <div class="res-grid">
+    <div class="res-stat"><div class="res-stat-n" style="color:var(--success)" id="rc">0</div><div class="res-stat-l">Correct</div></div>
+    <div class="res-stat"><div class="res-stat-n" style="color:var(--danger)" id="rw">0</div><div class="res-stat-l">Wrong</div></div>
+    <div class="res-stat"><div class="res-stat-n" style="color:var(--muted)" id="rs">0</div><div class="res-stat-l">Skipped</div></div>
+  </div>
+  <div class="cat-bd" id="cat-bd"></div>
+  <div class="rev-sec" id="rev-sec">
+    <div class="rev-title">❌ Incorrect Answers — Review</div>
+    <div id="wrong-list"></div>
+  </div>
+  <div class="res-actions">
+    <button class="btn btn-primary" onclick="retrySame()">Retry Same</button>
+    <button class="btn btn-ghost" onclick="showScreen('home')">New Session</button>
+    <button class="btn btn-ghost" onclick="viewBM()">Bookmarks</button>
+  </div>
+</div>
+
+<!-- Bookmarks Modal -->
+<div class="modal-ov" id="bm-modal" onclick="if(event.target===this)closeBM()">
+  <div class="modal-box">
+    <div class="modal-title">🔖 Bookmarked Questions (<span id="bm-count">0</span>)</div>
+    <div id="bm-list" style="max-height:50vh;overflow-y:auto"></div>
+    <div style="margin-top:1.1rem;display:flex;gap:.7rem">
+      <button class="btn btn-primary" onclick="startBMQuiz()">Quiz These</button>
+      <button class="btn btn-ghost" onclick="closeBM()">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+//  COMPLETE QUESTION BANK — All 5 PDFs
+// ============================================================
+const Q = [
+// === GAIT & BIOMECHANICS ===
+{id:1,cat:"Gait & Biomechanics",q:"Which is the most appropriate position of the ankle during the first phase (heel strike) of the gait cycle?",o:["Neutral position","5-degree dorsiflexion","5-degree plantarflexion","10-degree plantarflexion"],a:2,e:"At heel strike (initial contact), the ankle is in slight plantarflexion (about 5°) as the heel contacts the ground."},
+{id:2,cat:"Gait & Biomechanics",q:"Where does the ground reaction force pass at the hip joint at heel strike during normal gait?",o:["Lateral","Central","Anterior","Posterior"],a:2,e:"At heel strike, the ground reaction force passes anterior to the hip joint, creating a flexion moment."},
+{id:3,cat:"Gait & Biomechanics",q:"Where does the ground reaction force pass at the knee joint at heel strike during normal gait?",o:["Lateral","Central","Anterior","Posterior"],a:3,e:"At heel strike, the GRF passes posterior to the knee, creating a flexion moment. Quadriceps act eccentrically to control this."},
+{id:4,cat:"Gait & Biomechanics",q:"Where does the ground reaction force pass at the ankle joint at heel strike during normal gait?",o:["Lateral","Central","Anterior","Posterior"],a:3,e:"At heel strike, the GRF passes posterior to the ankle joint, creating a plantarflexion moment."},
+{id:5,cat:"Gait & Biomechanics",q:"Cadence is best defined as:",o:["Distance covered per stride","Time for one complete gait cycle","Rate of walking expressed in steps per minute","Speed multiplied by step length"],a:2,e:"Cadence = steps per minute. Normal adult cadence is 100–115 steps/min."},
+{id:6,cat:"Gait & Biomechanics",q:"What is the most appropriate definition of step length?",o:["Distance between 2 consecutive foot flat","Distance between 2 consecutive heel strikes","Distance between 2 consecutive foot flat by the same leg","Distance between 2 consecutive heel strikes by the same leg"],a:3,e:"Step length is the distance from heel strike of one foot to heel strike of the opposite foot. Stride length uses the SAME foot."},
+{id:7,cat:"Gait & Biomechanics",q:"Patient with stroke cannot clear toes from floor during gait analysis. The most likely cause is:",o:["Weak hip abductors","Weak plantar flexors","Weak dorsiflexors","Weak quadriceps"],a:2,e:"Foot drop (inability to clear toes during swing) = weak dorsiflexors (tibialis anterior, EHL). Results in steppage or circumduction gait."},
+{id:8,cat:"Gait & Biomechanics",q:"While examining a patient's gait, the therapist observes hip abductor weakness with lateral trunk deviation as a compensatory reaction. What is this gait called?",o:["Vaulting","Crouched","Scissoring","Trendelenburg"],a:3,e:"Trendelenburg gait = gluteus medius weakness causing ipsilateral pelvis drop. Patient compensates by leaning toward the stance leg."},
+{id:9,cat:"Gait & Biomechanics",q:"COG movement during the gait cycle is best described as:",o:["Upward and oblique toward stance phase","Downward during double limb support","Side-to-side and up-and-down oscillation","Forward and backward only"],a:2,e:"COG oscillates: upward during single limb support (to maintain balance), downward during double limb support, and laterally shifts side to side."},
+{id:10,cat:"Gait & Biomechanics",q:"Patient using crutches: both crutches move forward, then both lower limbs advance past the crutches. This gait pattern is:",o:["2-point gait","4-point gait","Swing-to gait","Swing-through gait"],a:3,e:"Swing-through = crutches placed, then BOTH legs swing past the crutches. Most efficient non-weight-bearing pattern."},
+{id:11,cat:"Gait & Biomechanics",q:"Flexion and extension occur in which plane around which axis?",o:["Frontal plane, sagittal axis","Sagittal plane, coronal axis","Coronal plane, sagittal axis","Transverse plane, vertical axis"],a:1,e:"F/E = Sagittal plane, Coronal (frontal) axis. Abduction/adduction = Frontal/coronal plane, sagittal axis. Rotation = Transverse plane, vertical axis."},
+{id:12,cat:"Gait & Biomechanics",q:"In convex-concave rule for the knee (open-chain tibia movement), the tibia rolls and glides:",o:["In opposite directions on femur","In the same direction on femur","Femur rolls same direction on tibia","Femur rolls opposite direction on tibia"],a:1,e:"Open chain (tibia = concave moving): rolls and glides SAME direction. Closed chain (femur = convex moving): rolls and glides OPPOSITE directions."},
+{id:13,cat:"Gait & Biomechanics",q:"During weight bearing, a soft tissue contracture causing forefoot supination is compensated by:",o:["Pronation of forefoot","Supination of rearfoot","Pronation of rearfoot","Pronation of both"],a:2,e:"Forefoot supination during weight bearing is compensated by subtalar (rearfoot) pronation to achieve plantigrade foot position."},
+{id:14,cat:"Gait & Biomechanics",q:"What is the normal degree of knee flexion at heel strike during gait?",o:["0 degrees","10 degrees","20 degrees","30 degrees"],a:1,e:"The knee is in approximately 10–15° of flexion at initial contact (heel strike) to absorb shock."},
+{id:15,cat:"Gait & Biomechanics",q:"What percentage of the normal gait cycle is the swing phase?",o:["20%","40%","60%","80%"],a:1,e:"Gait cycle: 60% stance phase (40% single limb support + 20% double limb support), 40% swing phase."},
+{id:16,cat:"Gait & Biomechanics",q:"During subtalar pronation in weight-bearing, which associated motions are expected?",o:["Tibial, femoral, and pelvic external rotation","Tibial, femoral internal rotation with pelvic external rotation","Tibial and femoral external rotation with external pelvic rotation","Tibial, femoral, and pelvic internal rotation"],a:1,e:"Subtalar pronation causes a chain reaction: tibial internal rotation → femoral internal rotation → pelvic internal rotation with slight anterior tilt."},
+{id:17,cat:"Gait & Biomechanics",q:"In normal gait, the stance phase is what percentage of the gait cycle?",o:["40%","50%","60%","80%"],a:2,e:"Stance phase = 60% of gait cycle. This increases in elderly (>60%) to improve balance with more double support time."},
+{id:18,cat:"Gait & Biomechanics",q:"During unilateral gluteus medius weakness (uncompensated), which of the following is observed during stance on the affected side?",o:["Drop of left pelvis during stance on right","Drop of right pelvis during stance on left","Drop of left pelvis during stance on left","Drop of right pelvis during stance on right"],a:3,e:"Right gluteus medius weakness: during right stance, the pelvis drops on the LEFT (unaffected) side = positive Trendelenburg on the right."},
+
+// === MUSCULOSKELETAL ===
+{id:19,cat:"Musculoskeletal",q:"Which muscle is responsible for the first 30° of shoulder abduction?",o:["Teres minor","Teres major","Subscapularis","Supraspinatus"],a:3,e:"Supraspinatus initiates abduction in the first 10–30°. Deltoid takes over and completes the rest of the range."},
+{id:20,cat:"Musculoskeletal",q:"The Lachman test evaluates the integrity of which ligament?",o:["PCL","MCL","LCL","ACL"],a:3,e:"Lachman test (20–30° knee flexion, anterior tibial translation) is the most sensitive test for ACL integrity."},
+{id:21,cat:"Musculoskeletal",q:"Axon is injured but the nerve sheath is intact. This is classified as:",o:["Neuropraxia","Axonotmesis","Neurotmesis","Neuropathy"],a:1,e:"Axonotmesis = axon disrupted, but endoneurium/Schwann tube intact → good recovery. Neuropraxia = myelin only. Neurotmesis = complete nerve division."},
+{id:22,cat:"Musculoskeletal",q:"Neuropraxia is a nerve injury characterized by:",o:["Axon degeneration with intact sheath","Complete destruction of axon and sheath","Localized myelin degeneration, no axon loss","Schwann tube disruption only"],a:2,e:"Neuropraxia = localized demyelination only, no axonal degeneration. Full recovery expected. Mildest form of nerve injury."},
+{id:23,cat:"Musculoskeletal",q:"Neurotmesis is defined as a nerve injury in which:",o:["Only myelin is damaged","Axon is injured but sheath is intact","Both axon and nerve sheath are completely destroyed","Partial axon degeneration"],a:2,e:"Neurotmesis = complete nerve division with all essential parts destroyed. Worst prognosis, requires surgical repair."},
+{id:24,cat:"Musculoskeletal",q:"Partial painful arc of ROM between 60–120° is most likely due to:",o:["Adhesive capsulitis","AC joint pathology","Supraspinatus impingement","Rotator cuff tear"],a:2,e:"Painful arc 60–120° = supraspinatus impingement (subacromial). 170–180° = AC joint problem."},
+{id:25,cat:"Musculoskeletal",q:"Pain at the end range of shoulder abduction (170–180°) suggests:",o:["Supraspinatus impingement","Adhesive capsulitis","Rotator cuff tear","AC joint pathology"],a:3,e:"Pain at the very end of abduction (170–180°) points to AC (acromioclavicular) joint pathology."},
+{id:26,cat:"Musculoskeletal",q:"A positive Thomas test indicates:",o:["Tight hamstrings","Tight iliopsoas","Weak quadriceps","Tight piriformis"],a:1,e:"Thomas test: if the tested leg rises from the table when the opposite knee is pulled to chest, it indicates tight iliopsoas (hip flexor contracture)."},
+{id:27,cat:"Musculoskeletal",q:"To stretch the biceps muscle maximally, the arm should be positioned in:",o:["Shoulder extension, elbow extension, supination","Shoulder extension, elbow extension, pronation","Shoulder flexion, elbow extension, pronation","Shoulder external rotation, elbow extension, supination"],a:1,e:"Biceps is a two-joint muscle (flexes elbow + shoulder, supinates forearm). To fully elongate: shoulder extension + elbow extension + forearm pronation."},
+{id:28,cat:"Musculoskeletal",q:"Supraspinatus muscle palpation is best achieved with the arm in:",o:["Abduction with external rotation","Neutral abduction","Slight abduction with internal rotation","Full flexion"],a:2,e:"Slight abduction with internal rotation brings the supraspinatus tendon anterior to the acromion, making it accessible for palpation."},
+{id:29,cat:"Musculoskeletal",q:"The most common site of stress (march) fracture is:",o:["First metatarsal","Third metatarsal","Talus","Second metatarsal"],a:3,e:"Second metatarsal is the most common site of stress fracture due to its length and load-bearing role."},
+{id:30,cat:"Musculoskeletal",q:"Femur fracture is treated with which intervention?",o:["Ankle bracing","Knee splint","Skeletal traction","ORIF always"],a:2,e:"Femur fractures are managed with skeletal traction (and/or ORIF) due to strong muscle forces that cause displacement."},
+{id:31,cat:"Musculoskeletal",q:"Which fracture in the humerus most commonly causes radial nerve palsy?",o:["Head of humerus","Surgical neck","Shaft (mid-diaphysis)","Lower end"],a:2,e:"Radial nerve runs in the spiral groove of the humeral shaft. Mid-shaft fractures are most likely to injure it, causing wrist drop."},
+{id:32,cat:"Musculoskeletal",q:"Anterior hip dislocation is most commonly caused by:",o:["Small femoral neck-shaft angle","Tight posterior capsule","Wide angle between femoral neck and condyles","Weak abductors"],a:2,e:"An excessively wide angle between the femoral neck and epicondyle (coxa valga) predisposes to anterior hip dislocation."},
+{id:33,cat:"Musculoskeletal",q:"Brodie abscess in osteomyelitis occurs at which stage?",o:["Acute","Chronic","Tubercular","Subacute"],a:3,e:"Brodie abscess = localized form of subacute osteomyelitis. It is a walled-off infection with pus but minimal systemic symptoms."},
+{id:34,cat:"Musculoskeletal",q:"Tuberculosis of the spine is known as:",o:["Monteggia fracture","Galeazzi fracture","Pott's disease","Colles fracture"],a:2,e:"Pott's disease = spinal TB. Most common in thoracolumbar junction. Causes vertebral collapse and potential cord compression."},
+{id:35,cat:"Musculoskeletal",q:"Which muscle performs hip abduction, flexion, AND internal rotation?",o:["Gluteus medius","Iliopsoas","Sartorius","Tensor fascia latae"],a:3,e:"TFL (tensor fascia latae) performs hip flexion, abduction, and internal rotation. It also tightens the iliotibial band."},
+{id:36,cat:"Musculoskeletal",q:"Spondylolisthesis with 75% vertebral displacement is classified as:",o:["Grade 1","Grade 2","Grade 3","Grade 4"],a:2,e:"Spondylolisthesis grades: 1=25%, 2=50%, 3=75%, 4=100%, 5=complete dislocation (spondyloptosis)."},
+{id:37,cat:"Musculoskeletal",q:"Housemaid's knee refers to inflammation of which bursa?",o:["Infrapatellar bursa","Suprapatellar bursa","Prepatellar bursa","Pes anserine bursa"],a:2,e:"Housemaid's knee = prepatellar bursitis, caused by prolonged kneeling pressing on the bursa anterior to the patella."},
+{id:38,cat:"Musculoskeletal",q:"Treatment of myositis ossificans should include:",o:["Passive stretching","Massage","Active and active-assisted movement","Strengthening exercises"],a:2,e:"Myositis ossificans: use active & active-assisted movement. AVOID passive stretch, massage, heat early — these worsen calcification."},
+{id:39,cat:"Musculoskeletal",q:"The best hand placement to palpate the piriformis is from:",o:["ASIS to greater trochanter","Coccyx to iliac crest","Sacrum to greater trochanter","PSIS to greater trochanter"],a:3,e:"Piriformis runs from the sacrum (PSIS area) to the greater trochanter. Palpate along this line."},
+{id:40,cat:"Musculoskeletal",q:"Football player falls in full knee flexion with medial rotation. Most likely injury:",o:["ACL","PCL","Medial collateral ligament","Medial meniscus"],a:3,e:"Full knee flexion + medial rotation = compression of medial meniscus. Medial meniscus is most at risk. PCL is second choice."},
+{id:41,cat:"Musculoskeletal",q:"The most common mechanism of ACL injury is:",o:["Hyperextension of the knee","Lateral twist","Blow to the posterior side of the knee","Direct anterior blow"],a:2,e:"Posterior blow to the knee (dashboard mechanism) is most common ACL injury mechanism. Hyperextension/twisting also occur."},
+{id:42,cat:"Musculoskeletal",q:"What decreases symptoms in spinal stenosis?",o:["15-degree extension","Flexion 0°","Extension 0°","15-degree flexion"],a:3,e:"Spinal stenosis is relieved by lumbar FLEXION (opens the spinal canal). Extension narrows it further and worsens symptoms."},
+{id:43,cat:"Musculoskeletal",q:"Resisted isometric testing (RIT) in a minor lesion of contractile tissue gives:",o:["Weak and painful","Weak and painless","Strong and painless","Strong and painful"],a:3,e:"Minor lesion (e.g., mild strain): muscle is strong enough to resist but the contractile tissue is irritated causing pain = Strong and painful."},
+{id:44,cat:"Musculoskeletal",q:"Post-op ACL reconstruction on day 3: the most appropriate treatment is:",o:["Close chain exercises, balance board","Stationary cycle, elliptical trainer","Isometric exercise, partial weight-bearing, ankle pumping","Patellar mobilization, open chain exercises"],a:2,e:"Day 3 post-ACL: isometric quads, partial weight bearing, and ankle pumping are safe and appropriate to prevent DVT and muscle atrophy."},
+{id:45,cat:"Musculoskeletal",q:"The McMurray test is used to assess:",o:["ACL integrity","Meniscal tears","Collateral ligament tears","Patellar instability"],a:1,e:"McMurray test: supine, knee flexed 90°, rotate tibia with compression. Pain/click = meniscal tear."},
+{id:46,cat:"Musculoskeletal",q:"The Apley compression test is used to assess:",o:["ACL","Collateral ligaments","Meniscal tears","Patellar tendon"],a:2,e:"Apley test: prone, knee at 90°, compression + rotation = meniscal injury. Distraction + rotation = ligamentous injury."},
+{id:47,cat:"Musculoskeletal",q:"A Milwaukee brace is used for management of:",o:["Tennis elbow","Sacroiliac strain","Scoliosis","Phantom pain"],a:2,e:"Milwaukee brace is a full-torso ortho device used to treat scoliosis, particularly cervicothoracic curves."},
+{id:48,cat:"Musculoskeletal",q:"Coxa vara is defined as a femoral neck-shaft angle that is:",o:["Greater than 150°","Greater than 126°","Normal (126°)","Less than 120°"],a:3,e:"Normal CCD angle = 126° in adults. Coxa vara = <120° (abnormally small). Coxa valga = >140° (abnormally large)."},
+{id:49,cat:"Musculoskeletal",q:"Coxa valga is an abnormally _____ angle between the femoral neck and shaft:",o:["Small (<120°)","Normal (126°)","Large (>140°)","Variable"],a:2,e:"Coxa valga = CCD angle >140° (too large). Associated with hip instability. Coxa vara = CCD angle <120° (too small), leads to hip OA."},
+{id:50,cat:"Musculoskeletal",q:"Scapulohumeral rhythm shows approximately 1° of scapular motion for every:",o:["1° of glenohumeral motion","2° of glenohumeral motion","3° of glenohumeral motion","4° of glenohumeral motion"],a:1,e:"Normal scapulohumeral rhythm = 2:1 ratio (glenohumeral:scapulothoracic). For every 2° of GH motion, 1° of scapular rotation."},
+{id:51,cat:"Musculoskeletal",q:"Volkmann's contracture affects:",o:["Palmar fascia","Extensor muscles of forearm","Flexor muscles of forearm","Intrinsic hand muscles"],a:2,e:"Volkmann's ischemic contracture results from ischemia of the forearm flexor compartment, especially flexor digitorum profundus and flexor pollicis longus."},
+{id:52,cat:"Musculoskeletal",q:"March fracture (stress fracture) most commonly affects which metatarsal?",o:["First","Third","Fourth","Second"],a:3,e:"March fracture most commonly affects the 2nd and 3rd metatarsal bones due to repetitive stress from walking/running."},
+{id:53,cat:"Musculoskeletal",q:"A spring-like end feel to the knee joint most likely indicates:",o:["Arthritis","Ligamentous injury","Meniscal injury","Inflammation"],a:2,e:"Springy/boggy end feel to the knee = meniscal injury (displaced meniscus blocking full extension)."},
+{id:54,cat:"Musculoskeletal",q:"Klumpke's palsy (C8-T1) is characterized by:",o:["Adduction and internal rotation of the arm","Wrist drop and finger extension weakness","Weakness of forearm flexors and intrinsic hand muscles","Deltoid and biceps weakness"],a:2,e:"Klumpke's palsy (lower trunk C8-T1): wrist/finger flexors weak + intrinsic hand muscles weak. May have Horner's syndrome."},
+{id:55,cat:"Musculoskeletal",q:"Erb's palsy involves injury to which nerve roots?",o:["C7-C8","C8-T1","C5-C6","C6-C7"],a:2,e:"Erb's palsy = upper trunk (C5-C6) brachial plexus injury. Causes 'waiter's tip' deformity: shoulder adducted, internally rotated, elbow extended."},
+{id:56,cat:"Musculoskeletal",q:"Muscles affected in Erb's palsy include:",o:["Wrist extensors and intrinsics","Finger flexors and intrinsics","Deltoid, biceps, brachialis, and rotator cuff","Forearm pronators"],a:2,e:"Erb's palsy (C5-C6): deltoid, biceps, brachialis, brachioradialis, supraspinatus, infraspinatus are primarily affected."},
+{id:57,cat:"Musculoskeletal",q:"Total hip replacement post-op: which hip movements should be avoided?",o:["External rotation, flexion, abduction","Internal rotation, extension, abduction","Internal rotation, flexion, and adduction","External rotation, extension, adduction"],a:2,e:"Post-THR precautions: avoid internal rotation + flexion >90° + adduction (risk of prosthetic dislocation, especially posterior)."},
+{id:58,cat:"Musculoskeletal",q:"Postoperative arthroplasty most common complication is:",o:["Fracture","Dislocation","Infection","DVT"],a:2,e:"Infection is the most feared and common serious complication of joint arthroplasty (prosthetic joint infection)."},
+{id:59,cat:"Musculoskeletal",q:"An athlete with lateral epicondyle pain: the most appropriate strengthening exercise is:",o:["Wrist flexor strengthening","Shoulder flexor exercises","Wrist extensor strengthening","Shoulder extensor exercises"],a:2,e:"Lateral epicondylitis (tennis elbow) = extensor origin injury. Eccentric wrist extensor strengthening is the primary treatment."},
+{id:60,cat:"Musculoskeletal",q:"Avascular necrosis of the scaphoid bone follows fracture because:",o:["Scaphoid is small","Blood supply enters distally and proximal pole is at risk","Rich periosteal blood supply","Scaphoid is entirely cartilage"],a:1,e:"Scaphoid blood supply enters distally. Proximal pole is at risk of avascular necrosis after fracture, especially proximal-third fractures."},
+{id:61,cat:"Musculoskeletal",q:"Spondylolisthesis is defined as:",o:["Vertebra above slides posteriorly on the one below","Vertebra above slides anteriorly (forward) on the one below","Fracture of the vertebral body","Lateral curvature of the spine"],a:1,e:"Spondylolisthesis = forward slippage of a vertebra on the one below it. Most common at L4-L5 and L5-S1."},
+{id:62,cat:"Musculoskeletal",q:"Which test differentiates intra-articular from extra-articular injury?",o:["Ober's test","Quadrant test","Integrity test","Gapping test"],a:2,e:"Integrity test (passive joint integrity) differentiates intra-articular (joint) from extra-articular (periarticular) lesions."},
+{id:63,cat:"Musculoskeletal",q:"Best palpation position for supraspinatus tendon (ultrasound therapy):",o:["Adduction and external rotation","Abduction and external rotation","Adduction and internal rotation","Slight abduction and internal rotation"],a:3,e:"Slight abduction + internal rotation moves the supraspinatus tendon anterior to the acromion, providing best access."},
+{id:64,cat:"Musculoskeletal",q:"The angle between the femoral neck and shaft in a healthy adult is approximately:",o:["90°","125°","150°","170°"],a:1,e:"Normal CCD (caput-collum-diaphyseal) angle = 126° in adults (ranges 120–135°). 150° in newborns."},
+{id:65,cat:"Musculoskeletal",q:"Hallux rigidus refers to:",o:["Lateral deviation of the big toe","Stiffness of the first MTP joint","Plantar flexion deformity","Claw toe deformity"],a:1,e:"Hallux rigidus = stiffness/limited motion at the 1st metatarsophalangeal joint, usually due to OA."},
+{id:66,cat:"Musculoskeletal",q:"Genu recurvatum is associated with weakness of which muscles?",o:["Quadriceps alone","Hip abductors","Both medial and lateral hamstrings","Ankle plantar flexors"],a:2,e:"Weakness of both medial and lateral hamstrings causes knee hyperextension (genu recurvatum). Rectus femoris weakness also contributes."},
+{id:67,cat:"Musculoskeletal",q:"After passive patient abduction to 90°, the patient cannot hold the arm up. The most likely diagnosis is:",o:["Frozen shoulder","Bankart lesion","Rotator cuff rupture","Supraspinatus impingement"],a:2,e:"Drop arm test: patient cannot maintain abducted position = massive rotator cuff (supraspinatus) rupture."},
+{id:68,cat:"Musculoskeletal",q:"Myositis ossificans most commonly develops in which sites?",o:["Wrist and knee","Shoulder and knee","Hip and elbow","Ankle and wrist"],a:2,e:"Myositis ossificans most commonly affects the hip (brachialis/anterior thigh) and elbow joint areas."},
+{id:69,cat:"Musculoskeletal",q:"A 15-year-old with foot slap on the right after proximal fibula fracture. Which nerve is most likely injured?",o:["Tibial nerve","Femoral nerve","Obturator nerve","Common peroneal nerve"],a:3,e:"Common peroneal nerve wraps around the neck of the fibula. Fracture here = foot drop (dorsiflexor weakness) causing foot slap."},
+{id:70,cat:"Musculoskeletal",q:"Cubitus valgus deformity causes stretch injury to which nerve?",o:["Radial","Median","Ulnar","Peroneal"],a:2,e:"Cubitus valgus causes traction injury to the ulnar nerve (which courses posterior to the medial epicondyle)."},
+
+// === NEUROLOGY ===
+{id:71,cat:"Neurology",q:"Clonus is associated with which type of lesion?",o:["Peripheral nerve","Lower motor neuron","Upper motor neuron","Cerebellar"],a:2,e:"Clonus = UMN lesion sign. LMN lesions cause flaccidity. Clonus is rhythmic involuntary muscle contractions from sustained stretch."},
+{id:72,cat:"Neurology",q:"Lead pipe rigidity means:",o:["Resistance only at end range","Intermittent cogwheel resistance","Resistance throughout full ROM equally","Absence of tone"],a:2,e:"Lead pipe rigidity = uniform, sustained resistance throughout entire passive ROM. Seen in Parkinson's. Different from cogwheel (ratchet-like)."},
+{id:73,cat:"Neurology",q:"Dysmetria is classified as:",o:["Involuntary rhythmic movements","A type of tremor","Inability to perform purposeful movements","Lack of coordination and inability to judge distance (type of ataxia)"],a:3,e:"Dysmetria = cerebellar ataxia type; inability to judge distance/amplitude of movement, causing over- or undershooting of targets."},
+{id:74,cat:"Neurology",q:"Two-point discrimination loss in the lower leg indicates a lesion at:",o:["Brainstem","Peripheral nerve","Cerebellum","Sensory cortex"],a:3,e:"Two-point discrimination (fine touch) is processed in the somatosensory (parietal) cortex. Cortical lesions disrupt this."},
+{id:75,cat:"Neurology",q:"Earliest sign of Parkinson's disease is:",o:["Bradykinesia","Festinating gait","Resting tremor","Rigidity"],a:2,e:"Resting tremor (pill-rolling, 3-6 Hz) is typically the first and most recognizable sign of Parkinson's disease."},
+{id:76,cat:"Neurology",q:"Broca's area (expressive speech) is located in which gyrus?",o:["Superior temporal gyrus","Superior frontal gyrus","Inferior temporal gyrus","Inferior frontal gyrus"],a:3,e:"Broca's area = inferior frontal gyrus of the dominant hemisphere. Wernicke's area (receptive speech) = superior temporal gyrus."},
+{id:77,cat:"Neurology",q:"Wernicke's area (receptive speech) is located in:",o:["Inferior frontal lobe","Superior frontal lobe","Superior temporal lobe","Inferior temporal lobe"],a:2,e:"Wernicke's area = superior temporal lobe (posterior part) of the dominant hemisphere. Damage causes fluent but meaningless speech."},
+{id:78,cat:"Neurology",q:"Parkinson's patient with falling and decreased balance: treatment should focus on:",o:["Lowering COG","Decreasing BOS to improve balance training","Traction","Passive movement"],a:1,e:"Lowering COG increases stability. For Parkinson's: lower the COG + use cueing strategies + rhythmic auditory stimulation for gait."},
+{id:79,cat:"Neurology",q:"In Parkinson's disease, cueing strategy is primarily used to improve:",o:["Trunk stability","Trunk rotation","Upper extremity function","Gait"],a:3,e:"External cues (auditory, visual) effectively improve gait speed, step length, and reduce freezing episodes in Parkinson's disease."},
+{id:80,cat:"Neurology",q:"PNF technique that inhibits abnormal movement patterns and increases stability (used in ataxia):",o:["Rhythmic initiation","Repeated contractions","Rhythmic stabilization","Slow reversal"],a:2,e:"Rhythmic stabilization = isometric contractions of antagonist patterns with no movement = increases stability and inhibits ataxia."},
+{id:81,cat:"Neurology",q:"PNF technique starting with voluntary relaxation, then passive, active-assisted, and resisted contractions of the agonist pattern:",o:["Slow reversal hold","Repeated contractions","Rhythmic stabilization","Rhythmic initiation"],a:3,e:"Rhythmic initiation starts with relaxation → passive movement → active-assisted → active → resisted. Ideal for Parkinson's/rigidity."},
+{id:82,cat:"Neurology",q:"PNF technique that involves isometric contractions of the antagonist patterns:",o:["Rhythmic initiation","Repeated contractions","Slow reversal","Rhythmic stabilization"],a:3,e:"Rhythmic stabilization = alternating isometric contractions of opposing muscles with NO movement. Used to increase stability."},
+{id:83,cat:"Neurology",q:"To improve stability in a stroke patient, which PNF technique is used?",o:["Repeated isometric","Rhythmic initiation","Hold-relax (slow reversal hold)","Initial stabilization"],a:2,e:"Slow reversal hold / alternating isometrics are used to improve stability in stroke patients."},
+{id:84,cat:"Neurology",q:"Upper motor neuron lesion with postural tremor and movement slowness indicates:",o:["Multiple sclerosis","ALS","Parkinsonism","Cerebellar ataxia"],a:2,e:"Parkinsonism: UMN origin features (resting/postural tremor + bradykinesia + rigidity). Cerebellar = intention tremor, no rigidity."},
+{id:85,cat:"Neurology",q:"Left cerebrovascular accident affecting anterior cerebral artery causes primary motor deficit in:",o:["Left arm","Right arm","Left leg","Right (contralateral) leg"],a:3,e:"Anterior cerebral artery CVA: contralateral leg weakness predominates (lower extremity > upper extremity, may have incontinence)."},
+{id:86,cat:"Neurology",q:"Middle cerebral artery stroke: the primary presentation includes:",o:["Contralateral leg weakness only","Ipsilateral arm weakness","Contralateral face/arm weakness + aphasia (dominant side)","Homonymous hemianopia only"],a:2,e:"MCA stroke: face + upper extremity > lower extremity weakness (contralateral), + aphasia if dominant hemisphere affected."},
+{id:87,cat:"Neurology",q:"Posterior cerebral artery stroke is characterized by:",o:["Contralateral arm weakness","Aphasia + arm weakness","Homonymous hemianopia + thalamic pain + visual agnosia","Lower extremity weakness only"],a:2,e:"PCA stroke: homonymous hemianopia + thalamic pain syndrome + visual agnosia (inability to recognize visual objects)."},
+{id:88,cat:"Neurology",q:"Facial nerve nuclei innervation is:",o:["Unilateral pyramidal only","Bilateral pyramidal innervation","Extrapyramidal only","No pyramidal innervation"],a:1,e:"The facial nerve nucleus has bilateral cortical representation EXCEPT for the lower face (which is unilateral). Upper face innervation is bilateral."},
+{id:89,cat:"Neurology",q:"Stroke patient position that increases complications:",o:["Sitting with head/trunk in midline","Supine with arm extended/abducted","Side-lying on sound side","Lateral trunk lean toward affected side"],a:3,e:"Leaning toward the affected side promotes abnormal tone, increases contracture risk, and destabilizes posture in hemiplegia."},
+{id:90,cat:"Neurology",q:"Absent P wave on ECG indicates:",o:["Ventricular fibrillation","Atrial flutter","Ventricular flutter","Atrial fibrillation"],a:3,e:"Absent P waves = atrial fibrillation (chaotic atrial electrical activity). Atrial flutter has sawtooth P waves."},
+{id:91,cat:"Neurology",q:"A patient with stroke has diplopia and cannot look horizontally to the right. Which muscle is affected?",o:["Right medial rectus","Left medial rectus","Right lateral rectus","Left lateral rectus"],a:2,e:"Looking to the right uses RIGHT lateral rectus (CN VI) + LEFT medial rectus (CN III). If can't look right: right lateral rectus (or left medial rectus) is weak."},
+{id:92,cat:"Neurology",q:"Facial palsy patient cannot close the eye. Which muscle is affected?",o:["Frontalis","Masseter","Temporalis","Orbicularis oculi"],a:3,e:"Orbicularis oculi (CN VII - facial nerve) = closes eyelids. Bell's palsy damages CN VII, preventing eye closure (lagophthalmos)."},
+{id:93,cat:"Neurology",q:"Facial palsy patient cannot close mouth. Which muscle is affected?",o:["Frontalis","Masseter","Temporalis","Orbicularis oris"],a:3,e:"Orbicularis oris (CN VII) closes and protrudes the lips. Masseter (CN V) is for chewing — NOT affected in Bell's palsy."},
+{id:94,cat:"Neurology",q:"Babinski sign is an abnormal response indicating:",o:["Peripheral nerve damage","Lower motor neuron lesion","Cerebellar lesion","Upper motor neuron / pyramidal tract lesion"],a:3,e:"Positive Babinski = upward (dorsiflexion) movement of big toe + fanning of other toes when lateral sole is stroked. Indicates UMN/pyramidal lesion."},
+{id:95,cat:"Neurology",q:"Brown-Séquard syndrome results from:",o:["Complete spinal cord transection","Anterior cord damage","Hemisection (half-transection) of spinal cord","Posterior cord damage"],a:2,e:"Brown-Séquard = hemisection of SC. Ipsilateral spastic motor loss + loss of proprioception/vibration; contralateral loss of pain and temperature."},
+{id:96,cat:"Neurology",q:"Multiple sclerosis symptom exacerbated by hot bath is called:",o:["True relapse","Pseudo-exacerbation (Uhthoff's phenomenon)","Progression","Fatigue syndrome"],a:1,e:"Pseudo-exacerbation (Uhthoff's phenomenon): heat (hot bath, exercise) temporarily worsens MS symptoms without true disease activity."},
+{id:97,cat:"Neurology",q:"Myotonia is characterized by:",o:["Muscle weakness after exercise","Delayed relaxation of previously contracted muscles","Rapid fatiguing of muscles","Involuntary tremor at rest"],a:1,e:"Myotonia = delayed muscle relaxation after contraction (muscle stiffness). Classic in myotonic muscular dystrophy."},
+{id:98,cat:"Neurology",q:"Bradykinesia means:",o:["Difficulty swallowing","Absence of movement","Slowness of movement","Decreased volume of speech"],a:2,e:"Bradykinesia = slowness of movement. Core feature of Parkinson's disease. Bradyphrenia = slowness of thought."},
+{id:99,cat:"Neurology",q:"Agnosia is defined as:",o:["Absence of sensation","Inability to perform purposeful movements","Loss of knowledge or inability to perceive objects","Difficulty swallowing"],a:2,e:"Agnosia = inability to recognize/perceive objects despite intact sensation. Types: visual, auditory, tactile."},
+{id:100,cat:"Neurology",q:"Dyspraxia is defined as:",o:["Loss of balance","Inability to execute voluntary purposeful movements","Uncontrolled rhythmic movement","Loss of speech comprehension"],a:1,e:"Dyspraxia = inability to execute volitional purposeful movements despite intact motor and sensory systems."},
+{id:101,cat:"Neurology",q:"Dystonia is best described as:",o:["Slowness of movement","Absence of muscle tone","Involuntary movements characterized by twisting and repetitive motion","Fine rhythmic tremor"],a:2,e:"Dystonia = involuntary, sustained muscle contractions causing twisting, repetitive movements or abnormal postures."},
+{id:102,cat:"Neurology",q:"Parkinson's disease is caused by degeneration of which brain structure?",o:["Cerebellum","Cerebral cortex","Basal ganglia (substantia nigra)","Medulla oblongata"],a:2,e:"Parkinson's = dopamine depletion due to degeneration of substantia nigra (part of basal ganglia). Neurotransmitter: dopamine."},
+{id:103,cat:"Neurology",q:"At what level of spinal cord injury is autonomic dysreflexia likely to occur?",o:["Below C6","At T10 or below","At T6 or above","Below L1"],a:2,e:"Autonomic dysreflexia occurs in SCI at T6 or above (above the splanchnic outflow). Triggers: bladder distension, pressure sores."},
+{id:104,cat:"Neurology",q:"For a stroke patient with hemi-ataxia: therapist applies resistance in both flexion and extension with no movement, instructing 'hold.' This PNF technique is:",o:["Hold-relax","Contract-relax","Rhythmic initiation","Rhythmic stabilization"],a:3,e:"Rhythmic stabilization: resistance applied alternately in opposing directions with NO movement (isometric). Improves proprioception and stability."},
+{id:105,cat:"Neurology",q:"Transient ischemic attack (TIA) differs from stroke because:",o:["TIA causes permanent deficits","TIA affects only the brainstem","TIA symptoms resolve completely within 24 hours","TIA only causes sensory loss"],a:2,e:"TIA = neurological symptoms lasting <24 hours (usually <1 hour) that completely resolve with no permanent deficit. Stroke symptoms persist."},
+
+// === CARDIOPULMONARY ===
+{id:106,cat:"Cardiopulmonary",q:"Best exercise for COPD patients:",o:["Cycling","Swimming","Running","Walking"],a:3,e:"Walking is the most appropriate aerobic exercise for COPD; it's weight-bearing, ADL-relevant, and intensity-adjustable."},
+{id:107,cat:"Cardiopulmonary",q:"In COPD rehabilitation, breathing pattern focus should be:",o:["Inspiration first","Expiration only","Alternative expiration then inspiration","Diaphragmatic breathing only"],a:2,e:"COPD patients trap air. Focus on prolonged EXPIRATION first (to empty lungs), then controlled inhalation."},
+{id:108,cat:"Cardiopulmonary",q:"Acute respiratory distress syndrome (ARDS): most important intervention is:",o:["Pain management","Postural drainage to decrease secretion accumulation","Breathing exercises","Nebulization"],a:1,e:"In ARDS, secretion clearance via postural drainage is critical to prevent worsening hypoxia."},
+{id:109,cat:"Cardiopulmonary",q:"Chronic bronchitis hallmark symptom is:",o:["Nocturnal dyspnea","Frothy sputum","Bronchospasm","Productive cough for 3+ months/year for 2+ years"],a:3,e:"Chronic bronchitis definition: productive cough ≥3 months/year for 2+ consecutive years. Caused by mucus hypersecretion."},
+{id:110,cat:"Cardiopulmonary",q:"Early stage bronchitis presents with:",o:["Productive cough with expectoration","Hemoptysis","Peripheral cyanosis","Dry cough"],a:3,e:"Early (acute) bronchitis = dry irritating cough. Productive cough develops later as inflammation → mucus hypersecretion."},
+{id:111,cat:"Cardiopulmonary",q:"CPR ratio for adults:",o:["2 breaths : 20 compressions","1 breath : 15 compressions","12 breaths : 10 compressions","2 breaths : 30 compressions (continuous cycles)"],a:3,e:"AHA CPR guideline: 30 chest compressions to 2 rescue breaths (30:2), push hard and fast (≥100/min), minimize interruptions."},
+{id:112,cat:"Cardiopulmonary",q:"Cause of cardiac arrest after electrical shock:",o:["Fright","Low heart rate","Low blood pressure","Ventricular fibrillation"],a:3,e:"Electric current passing through the heart causes ventricular fibrillation (disorganized electrical activity → no effective pumping)."},
+{id:113,cat:"Cardiopulmonary",q:"Short wave diathermy (SWD) frequency is:",o:["27.12 kHz","27.12 GHz","27.12 THz","27.12 MHz"],a:3,e:"SWD therapeutic frequency = 27.12 MHz, wavelength = 11 meters. Duration of session = 20–30 min."},
+{id:114,cat:"Cardiopulmonary",q:"After exercise, patient has low HR, low BP, pale cold skin, and lightheadedness. Most likely:",o:["Angina pectoris","Myocardial infarction","Cardiogenic shock","DOMS"],a:2,e:"Pale cold skin + low BP + low HR after exercise = cardiogenic shock (pump failure). Angina = chest pain. MI = chest pain + elevated enzymes."},
+{id:115,cat:"Cardiopulmonary",q:"Optimal way to measure aerobic/exercise capacity is:",o:["Maximum heart rate","Handheld dynamometer","Rockport 1-mile test","VO2 max"],a:3,e:"VO2 max = maximal oxygen consumption = gold standard for aerobic capacity. Measured via running, cycling on metabolic cart."},
+{id:116,cat:"Cardiopulmonary",q:"The lung stays inflated at all times because of:",o:["Forced vital capacity","Expiratory reserve volume","Inspiratory reserve volume","Dead space volume and lung compliance"],a:3,e:"Lung compliance (elastic recoil) + dead space prevents complete collapse. Residual volume remains after maximal expiration."},
+{id:117,cat:"Cardiopulmonary",q:"Expiratory reserve volume (ERV) is:",o:["Air remaining after maximal expiration","Air forcibly inhaled beyond tidal inhalation","Air forcibly exhaled beyond normal tidal expiration","Normal tidal breath"],a:2,e:"ERV = additional air exhaled forcefully after normal expiration (≈1200 ml men, 700 ml women). Below FRC, above RV."},
+{id:118,cat:"Cardiopulmonary",q:"Vital capacity equals:",o:["TV + IRV","ERV + RV","TV + IRV + ERV","TV + RV"],a:2,e:"Vital capacity = TV + IRV + ERV (all air that can be moved in and out with maximum effort, excluding residual volume)."},
+{id:119,cat:"Cardiopulmonary",q:"Phase 1 cardiac rehabilitation after coronary artery bypass grafting involves:",o:["Running","Stair climbing","Sit-to-stand activities","Manual resisted training"],a:2,e:"Phase 1 (in-hospital): low-intensity activities, sit-to-stand, bedside exercises. Goal: prevent deconditioning, educate patient."},
+{id:120,cat:"Cardiopulmonary",q:"Congestive heart failure: most reliable test to calculate exercise capacity:",o:["Chair-stand test","Time up and go","Physical performance battery","6-minute walk test"],a:3,e:"6-minute walk test (6MWT) is the most reliable and widely used measure of functional exercise capacity in CHF patients."},
+{id:121,cat:"Cardiopulmonary",q:"Cardiac output is defined as:",o:["Blood pumped per beat","Blood remaining in ventricle at end systole","Blood remaining in ventricle at end diastole","Blood pumped per ventricle per minute"],a:3,e:"Cardiac output = stroke volume × heart rate = volume of blood pumped per ventricle per minute (normal ≈5 L/min at rest)."},
+{id:122,cat:"Cardiopulmonary",q:"Atherosclerosis is defined as:",o:["Temporary arterial spasm","Dilation of arterial wall","Chronic inflammation of the innermost arterial layer","Venous thrombosis"],a:2,e:"Atherosclerosis = chronic inflammatory disease of arterial intima (innermost layer), with plaque buildup narrowing vessels."},
+{id:123,cat:"Cardiopulmonary",q:"Patient with Buerger's disease (thromboangiitis obliterans): treatment goal is:",o:["Increase calf muscle strength","Reduce muscle spasm","Establish collateral circulation","Improve venous return"],a:2,e:"Buerger's disease = occlusive arterial disease from smoking. Goal: establish collateral circulation to improve blood flow. Smoking cessation is essential."},
+{id:124,cat:"Cardiopulmonary",q:"Tricuspid valve prevents blood return from:",o:["Left ventricle to left atrium","Aorta to left ventricle","Right atrium to right ventricle","Right ventricle to right atrium"],a:3,e:"Tricuspid valve = right atrioventricular valve. Prevents backflow from right ventricle → right atrium during systole."},
+{id:125,cat:"Cardiopulmonary",q:"To position patient for drainage of left lingular lobe:",o:["Side-lying on left side","Prone position","Side-lying on right side","Half-lying position"],a:2,e:"Lingula is in the LEFT lung (superior and inferior segments). To drain it, patient lies on RIGHT side-lying (affected side up) with bed elevated."},
+{id:126,cat:"Cardiopulmonary",q:"Barrel chest in emphysema is documented by:",o:["Depressed ribs","Decrease in anteroposterior diameter","Narrowing of intercostal spaces","Increase in anteroposterior chest diameter"],a:3,e:"Barrel chest = increased AP diameter (AP:transverse ratio approaches 1:1) + increased intercostal spaces due to air trapping."},
+{id:127,cat:"Cardiopulmonary",q:"Best position for posterior basal segment drainage of left lower lobe (modified position):",o:["Sidelying on right with flat bed and pillow under right hip","Prone with pillow under hips and flat bed","Prone with pillow under hips with bed elevated 18 inches","Sidelying on right with feet elevated 18 inches"],a:1,e:"Modified position (no head-down tilt): prone with pillow under hips + bed FLAT. Original = prone + bed elevated 18 inches."},
+{id:128,cat:"Cardiopulmonary",q:"Foul-smelling sputum with finger clubbing is associated with:",o:["Pulmonary tuberculosis","Asthma","Lung abscess","Pneumonia"],a:2,e:"Lung abscess: foul-smelling (putrid) sputum + finger clubbing + localized chest findings. Bacterial pneumonia also foul-smelling but no clubbing."},
+
+// === ELECTROTHERAPY ===
+{id:129,cat:"Electrotherapy",q:"Maximum ultrasound frequency used clinically is:",o:["1 MHz","2 MHz","5 MHz","3 MHz"],a:3,e:"Clinical US: 1 MHz (deep, penetrates 3-5 cm) and 3 MHz (superficial, 1-2 cm). 3 MHz is maximum standard frequency."},
+{id:130,cat:"Electrotherapy",q:"The piezoelectric crystal (transducer) in ultrasound produces:",o:["Heat directly","Electromagnetic radiation","Ultrasonic mechanical waves","Infrared light"],a:2,e:"Piezoelectric crystal converts electrical energy → mechanical energy (ultrasonic waves). This is the piezoelectric effect."},
+{id:131,cat:"Electrotherapy",q:"Continuous ultrasound is used for:",o:["Acute inflammation","Non-thermal effects only","Chronic conditions, heating, reducing muscle spasm","Reducing edema"],a:2,e:"Continuous US = thermal effect → heat, increase extensibility, decrease muscle spasm. Used in CHRONIC conditions. Pulsed = non-thermal."},
+{id:132,cat:"Electrotherapy",q:"Pulsed ultrasound is preferred for:",o:["Chronic pain","Deep heating","Acute inflammation and promoting healing","Reducing muscle spasm"],a:2,e:"Pulsed US = non-thermal (mechanical) effect → promotes healing, reduces inflammation. Used in ACUTE conditions."},
+{id:133,cat:"Electrotherapy",q:"Maximum intensity for US in chronic problems is:",o:["0.5 W/cm²","1.0 W/cm²","1.5 W/cm²","3.0 W/cm²"],a:2,e:"Chronic conditions: up to 1.5 W/cm². Acute: lower doses (0.5-0.8 W/cm²). Maximum dose = 3 W/cm² (rarely used)."},
+{id:134,cat:"Electrotherapy",q:"TENS is absolutely contraindicated in:",o:["Chronic pain","Peripheral nerve injury","Cardiac pacemaker","Muscle spasm"],a:2,e:"TENS absolute contraindication = cardiac pacemaker (may interfere with pacemaker function). Also: over carotid sinus, anterior neck."},
+{id:135,cat:"Electrotherapy",q:"SWD energy transfer mechanism:",o:["Convection","Conduction","Radiofrequency","Conversion"],a:3,e:"SWD converts electromagnetic energy into heat (conversion). Superficial heating uses conduction/convection."},
+{id:136,cat:"Electrotherapy",q:"SWD is checked before application using:",o:["Water bath","Sound meter","Energy meter","Neon tube / warmth between electrodes"],a:3,e:"SWD function is checked by neon tube light (it glows when SWD is operating) OR feeling warmth between the electrodes."},
+{id:137,cat:"Electrotherapy",q:"For muscle strengthening with electrical stimulation, the number of pulses should be:",o:["0 pulses","5 pulses","10 pulses","16 pulses"],a:3,e:"16 pulses per burst is the appropriate setting for muscle strengthening with EMS. Tetanic contraction needs ≥50 Hz."},
+{id:138,cat:"Electrotherapy",q:"Tetanic muscle contraction requires electrical stimulation frequency of:",o:["10 Hz","20 Hz","50 Hz","100 Hz"],a:2,e:"Tetanic (sustained, smooth) muscle contraction requires frequency ≥50 Hz. Individual muscle twitches merge into fused tetany."},
+{id:139,cat:"Electrotherapy",q:"UV radiation can cause:",o:["Deep tissue heating","Muscle relaxation","Hypersensitivity reactions","Pain relief"],a:2,e:"UV radiation causes hypersensitivity (sunburn/erythema from histamine release, then pigmentation from melanin). No deep heating."},
+{id:140,cat:"Electrotherapy",q:"For Bell's palsy electrical stimulation, electrodes should NOT be placed on:",o:["Frontalis","Mentalis","Quadratus labii superioris","Masseter"],a:3,e:"Masseter = chewing muscle (CN V). Bell's palsy treats CN VII facial expression muscles only. Masseter is NOT a facial expression muscle."},
+{id:141,cat:"Electrotherapy",q:"Infrared lamp optimal treatment distance from patient:",o:["20 cm","30 cm","75 cm","120 cm"],a:2,e:"Standard infrared lamp treatment distance = 45–75 cm. Inverse square law: halving distance quadruples intensity."},
+{id:142,cat:"Electrotherapy",q:"Faradic current frequency range is:",o:["1–10 Hz","10–30 Hz","50–100 Hz","200–400 Hz"],a:2,e:"Faradic type current = 50–100 Hz (pulse duration 0.1–1 ms). Used for muscle re-education and denervated muscle in some protocols."},
+{id:143,cat:"Electrotherapy",q:"To avoid knee effusion in acute stage, which electrical current is preferred?",o:["Direct interrupted galvanic","TENS","Faradic","High voltage galvanic (HVPG)"],a:3,e:"HVPG (high voltage pulsed galvanic) = preferred for acute stage edema and effusion reduction. Faradic is 2nd choice."},
+{id:144,cat:"Electrotherapy",q:"Iontophoresis uses which type of current?",o:["Alternating current","Faradic","Direct (galvanic) current","TENS"],a:2,e:"Iontophoresis uses direct current (DC/galvanic) to drive ions through tissue. Negative ions → cathode; positive ions → anode."},
+{id:145,cat:"Electrotherapy",q:"For denervated muscle stimulation, which current is used?",o:["TENS","Faradic","Interferential","Direct interrupted galvanic (long duration)"],a:3,e:"Denervated muscles need long pulse duration (>10 ms up to 100 ms+) with direct/interrupted galvanic to stimulate without nerve."},
+{id:146,cat:"Electrotherapy",q:"Neurapraxia (intact nerve with myelin block): most appropriate electrotherapy is:",o:["Faradic current","Interrupted direct current","Electrical muscle stimulation","TENS"],a:3,e:"Neurapraxia: nerve intact but blocked. TENS or EMS may be used. Since axon is intact, faradic current may still work."},
+{id:147,cat:"Electrotherapy",q:"Ideal temperature for hydrocollator hot packs to avoid burns:",o:["40–49°C","50–59°C","70–79°C","90–99°C"],a:2,e:"Hydrocollator temperature = 70–79°C. Several layers of towels (6–8 layers) reduce surface temperature to safe levels (~42°C)."},
+{id:148,cat:"Electrotherapy",q:"Paraffin wax therapy produces which local effect?",o:["Reflex vasoconstriction","Stiffness of joints","Painful sensation","Local hyperemia"],a:3,e:"Paraffin wax = local hyperemia (increased blood flow) + decreased pain + increased joint extensibility. Used for hand arthritis."},
+{id:149,cat:"Electrotherapy",q:"Short wave diathermy is contraindicated in patients with:",o:["Sinusitis","Muscle strain","Capsule lesion","Peripheral vascular disease and pacemakers"],a:3,e:"SWD contraindications: pacemakers, metal implants, malignancy, pregnancy, peripheral vascular disease, acute inflammation."},
+{id:150,cat:"Electrotherapy",q:"Main contraindication for deep heat modalities (SWD, microwave):",o:["Pain","Spasticity","Metal implants","Contracture"],a:2,e:"Metal implants = absolute contraindication for SWD/microwave as they concentrate electromagnetic energy causing burns."},
+{id:151,cat:"Electrotherapy",q:"Monophasic current includes which of the following?",o:["Russian current","Interferential","Faradic","Diadynamic"],a:3,e:"Diadynamic current = monophasic (one-directional). Russian and interferential = biphasic. Faradic = biphasic."},
+{id:152,cat:"Electrotherapy",q:"Ultraviolet therapy causes pigmentation via release of:",o:["Histamine","Bradykinin","Endorphin","Melanin"],a:3,e:"UV → erythema (from histamine), then pigmentation (from melanin secreted by melanocytes as photoprotection)."},
+{id:153,cat:"Electrotherapy",q:"Low-level laser therapy (LLLT) typical wavelengths are:",o:["100–500 nm","600–1000 nm","1500–2000 nm","2500–3000 nm"],a:1,e:"LLLT uses wavelengths 600–1000 nm (red to near-infrared). Therapeutic effects: tissue repair, pain relief, anti-inflammation."},
+{id:154,cat:"Electrotherapy",q:"Ultrasound function is checked using:",o:["Neon tube","Lamp","Water bath (ripple effect)","Sound meter"],a:2,e:"US transducer function: place in water bath — if working, you see rippling/disturbance on water surface. Neon tube = SWD."},
+{id:155,cat:"Electrotherapy",q:"Burns from ultrasound therapy are prevented by:",o:["Using a large transducer head","Using a small transducer head","Keeping transducer head stationary","Moving the transducer head continuously"],a:3,e:"Moving the US head continuously prevents standing waves and hot spots (periosteal burns). Always keep head moving."},
+
+// === PEDIATRICS ===
+{id:156,cat:"Pediatrics",q:"At what age (months) does a baby recognize its mother?",o:["1 month","2 months","3 months","4 months"],a:0,e:"Recognition of mother begins in the first month. Baby can differentiate family from strangers at 6–8 months."},
+{id:157,cat:"Pediatrics",q:"At what age does a baby independently walk?",o:["9 months","12 months","18 months","24 months"],a:1,e:"Most babies walk independently at approximately 12 months (range: 9–15 months). Walking on stairs: 18–24 months."},
+{id:158,cat:"Pediatrics",q:"At what age can a child go up and down stairs?",o:["12 months","15 months","18–24 months","30 months"],a:2,e:"Children climb stairs independently (step-to-pattern) between 18–24 months. Alternating feet on stairs: ≈3 years."},
+{id:159,cat:"Pediatrics",q:"At what age can a child walk on tiptoe?",o:["18 months","2 years","3 years","5 years"],a:2,e:"Walking on tiptoes develops around age 3 years (range 3–5 years)."},
+{id:160,cat:"Pediatrics",q:"At what age does a baby differentiate between family and strangers?",o:["3 months","6 months","9 months","12 months"],a:1,e:"Stranger anxiety / recognition of familiar vs unfamiliar faces begins around 6 months. Baby recognizes family at 3–4 months."},
+{id:161,cat:"Pediatrics",q:"To assist head control in infants, which starting position is used first?",o:["Supine","Side-lying","Prone","Quadruped"],a:2,e:"Prone position challenges the infant to lift head against gravity, developing neck extensor muscles first."},
+{id:162,cat:"Pediatrics",q:"Infant can support chest in prone position at which month?",o:["1 month","3 months","4–5 months","7 months"],a:2,e:"At 4–5 months, babies can fully lift their chest in prone with arm support. At 3 months, can lift head only."},
+{id:163,cat:"Pediatrics",q:"Child hops on one foot at what age?",o:["18 months","24 months","30 months","36 months"],a:2,e:"Single-leg hopping while holding on develops at approximately 30 months (2.5 years). Independent hopping: ~3.5 years."},
+{id:164,cat:"Pediatrics",q:"Child kicks a ball at what age?",o:["12 months","15 months","18–24 months","30 months"],a:2,e:"Kicking a ball develops at approximately 18–24 months."},
+{id:165,cat:"Pediatrics",q:"Hand preference is clearly established at what age?",o:["6 months","12 months","18 months","4–6 years"],a:3,e:"Hand preference develops from 15 months but clear dominance is established at 4–6 years (switches are common before this)."},
+{id:166,cat:"Pediatrics",q:"Infant sits independently when placed at what age?",o:["1 month","3 months","4 months","6 months"],a:3,e:"Infants sit independently (without support) when placed at approximately 6 months."},
+{id:167,cat:"Pediatrics",q:"Baby rolls from supine to prone at approximately what age?",o:["2–3 months","4–5 months","6–7 months","8–9 months"],a:1,e:"Rolling from supine to prone typically develops around 4–5 months as core muscles develop."},
+{id:168,cat:"Pediatrics",q:"Spina bifida is characterized by:",o:["Lateral curvature of the spine","Hyperextension of the knee","Unclosure of the neural tube / pia mater defect","Hip dislocation"],a:2,e:"Spina bifida = failure of neural tube closure during fetal development. Affects spinal cord and meninges. Caused by folic acid (B12) deficiency."},
+{id:169,cat:"Pediatrics",q:"Legg-Calvé-Perthes disease is:",o:["Tuberculosis of the hip","Transient synovitis","Slipped proximal femoral epiphysis","Avascular necrosis of the femoral head"],a:3,e:"Legg-Calvé-Perthes = avascular necrosis of the femoral head in children (4–10 years). Insidious onset, limping."},
+{id:170,cat:"Pediatrics",q:"Spastic diplegia means:",o:["Paralysis of all 4 limbs","Paralysis of 1 limb","Paralysis of 2 limbs (typically both legs)","Paralysis of 3 limbs"],a:2,e:"Diplegia = 2 limbs affected (typically bilateral lower limbs in spastic diplegia cerebral palsy). Monoplegia=1, quadriplegia=4."},
+{id:171,cat:"Pediatrics",q:"Modified Ashworth Scale Grade 3 means:",o:["No increase in tone","Slight tone with catch at end ROM","More marked increase, limb easily moved","Considerable increase in tone, passive movement difficult"],a:3,e:"Modified Ashworth Scale: 0=no tone, 1=slight catch, 1+=catch throughout <half ROM, 2=more marked but easy movement, 3=difficult passive movement, 4=rigid."},
+{id:172,cat:"Pediatrics",q:"Scale used to assess pediatric spasticity:",o:["Borg scale","Berg balance scale","ASIA scale","Modified Ashworth Scale (± Tardieu)"],a:3,e:"Modified Ashworth Scale (MAS) and Tardieu Scale are the standard tools for assessing spasticity in pediatric patients."},
+{id:173,cat:"Pediatrics",q:"Risk of prone sleeping in infants relates to:",o:["Aspiration","Vomiting","Irritation","Decreased laryngeal/airway protective reflexes → SIDS risk"],a:3,e:"Prone sleeping can decrease protective laryngeal reflexes during active sleep, increasing risk of sudden infant death syndrome (SIDS)."},
+
+// === WOMEN'S HEALTH ===
+{id:174,cat:"Women's Health",q:"Contraindication to exercise in pregnancy:",o:["Musculoskeletal discomfort","Pain during exercise","Gestational diabetes","Mild dyspnea"],a:2,e:"Gestational diabetes is a relative/absolute contraindication (requires medical clearance). Exercise can cause hypoglycemia in uncontrolled GDM."},
+{id:175,cat:"Women's Health",q:"In controlled diabetes, exercise benefits include:",o:["Increasing insulin secretion","Decreasing insulin metabolism","Increasing glucose uptake by muscles","Decreasing body weight primarily"],a:2,e:"Exercise activates GLUT-4 transporters → increased insulin-independent glucose uptake by skeletal muscle."},
+{id:176,cat:"Women's Health",q:"Orthostatic hypotension in pregnancy is primarily caused by:",o:["Anemia","Reduced blood flow to extremities","Reduced heart rate","Compression on inferior vena cava"],a:3,e:"Aortocaval compression by the gravid uterus in supine position reduces venous return → decreased cardiac output → hypotension."},
+{id:177,cat:"Women's Health",q:"Posterior pelvic pain after prolonged sitting in pregnancy is primarily caused by:",o:["Muscular cause","Radicular pain","Disc pathology","Sacroiliac joint dysfunction"],a:3,e:"Relaxin-induced ligament laxity + weight gain → sacroiliac joint strain. Prolonged sitting stresses the SIJ and posterior pelvic structures."},
+{id:178,cat:"Women's Health",q:"Most effective method to diagnose postnatal diastasis recti:",o:["MRI","CT scan","Ultrasound","Finger examination"],a:3,e:"Finger examination is primary: measure gap width in fingers. 2+ finger widths = significant. US is second choice if fingers not specified."},
+{id:179,cat:"Women's Health",q:"Significant diastasis recti is defined as separation of:",o:["1 cm","2 cm","3 cm","4 cm"],a:1,e:"Diastasis recti is clinically significant when the inter-rectus distance is ≥2 cm (approximately 2 finger widths)."},
+{id:180,cat:"Women's Health",q:"Postnatal urinary incontinence on coughing: most appropriate treatment is:",o:["TENS","Strengthening exercises alone","Biofeedback","Interferential therapy"],a:2,e:"Biofeedback is the most effective for stress urinary incontinence — provides real-time visual/auditory feedback for pelvic floor re-education."},
+{id:181,cat:"Women's Health",q:"Hysterectomy causes which symptoms?",o:["Gestational diabetes","Osteoporosis only","Hot flushes, night sweats, insomnia, vaginal dryness (menopause)","Urinary incontinence only"],a:2,e:"Hysterectomy (especially with oophorectomy) causes surgical menopause: hot flushes, night sweats, insomnia, vaginal dryness."},
+{id:182,cat:"Women's Health",q:"Management of pregnancy-induced hot flushes and menopause symptoms after hysterectomy:",o:["Vitamins","Progesterone preparation alone","Hormone replacement therapy (HRT)","Herbal supplements"],a:2,e:"HRT (estrogen ± progesterone) is the primary pharmacological treatment for menopausal symptoms after hysterectomy."},
+{id:183,cat:"Women's Health",q:"To minimize DVT risk postnatally:",o:["Bed rest 48 hours","Compression bandages only","Apply cold","Early mobilization"],a:3,e:"Early mobilization = most effective way to prevent DVT in postnatal women (activates venous pump, prevents stasis)."},
+{id:184,cat:"Women's Health",q:"During exercise in pregnancy, what percentage of blood flow is redirected away from fetus?",o:["20%","40%","50%","60%"],a:2,e:"Approximately 50% of blood is redistributed to working muscles during vigorous exercise, reducing fetoplacental blood flow."},
+{id:185,cat:"Women's Health",q:"Main cause of back pain in pregnant women:",o:["Stress","Weight gain","Muscle weakness","Ligamentous laxity (relaxin effect)"],a:3,e:"Relaxin-induced ligamentous laxity + shift in COG → spinal instability and lumbar back pain during pregnancy."},
+{id:186,cat:"Women's Health",q:"Which fiber type supports the pelvic floor?",o:["Anterior fibers","Posterior fibers","Circular fibers","Anteroposterior fibers"],a:3,e:"Anteroposterior fiber arrangement of pelvic floor muscles (levator ani) provides the lifting/supportive function."},
+{id:187,cat:"Women's Health",q:"Most common cause of posterior pelvic pain after prolonged sitting in pregnancy:",o:["Muscular","Radicular","Disc prolapse","Sacroiliac joint"],a:3,e:"Relaxin causes SIJ hypermobility + pain with prolonged sitting. SIJ is the most common cause of posterior pelvic pain in pregnancy."},
+{id:188,cat:"Women's Health",q:"Increased caloric intake per day needed for exercising pregnant women:",o:["200 kcal","300 kcal","400 kcal","500 kcal"],a:1,e:"Pregnant exercising women need approximately 300 kcal/day additional intake beyond normal pregnancy requirements."},
+
+// === ICF & ETHICS ===
+{id:189,cat:"ICF & Ethics",q:"Patient cannot brush hair or reach overhead — ICF classification:",o:["Body function impairment","Activity limitation","Participation restriction","Personal factor"],a:1,e:"Activity limitation = difficulty executing activities. Reaching overhead/grooming = ADL activity → activity limitation."},
+{id:190,cat:"ICF & Ethics",q:"Improving strength and ROM treats which ICF negative factor?",o:["Participation restriction","Personal factors","Activity limitation","Impairment"],a:3,e:"Strength and ROM = body function/structure level. Impaired strength = IMPAIRMENT in ICF framework."},
+{id:191,cat:"ICF & Ethics",q:"Patient with ROM problems and muscle weakness is classified as:",o:["Participation restriction","Personal factors","Activity limitation","Functional impairment"],a:3,e:"Muscle weakness and ROM restriction = body function/structure impairment in the ICF classification."},
+{id:192,cat:"ICF & Ethics",q:"Patient cannot put hand in back pocket: ICF classification is:",o:["Impairment","Activity limitation","Participation restriction","Personal factor"],a:1,e:"Reaching into back pocket = activity. Difficulty performing = activity limitation. If this prevents working = participation restriction."},
+{id:193,cat:"ICF & Ethics",q:"Main aim of ICF (International Classification of Functioning) is:",o:["Classify impairments only","Measure activity limitations","Score participation restrictions","Provide comprehensive classification of human functioning"],a:3,e:"ICF aims to classify all aspects of human health: body functions/structures (impairment), activities (limitation), participation (restriction)."},
+{id:194,cat:"ICF & Ethics",q:"Which is considered illegal/malpractice in PT practice?",o:["Burn from hot pack (despite appropriate care)","Prolonged physical examination","Muscle soreness after high-intensity exercise","Inappropriate attitude/behavior toward patient"],a:3,e:"Strict inappropriate attitudes, verbal/physical abuse, or unprofessional behavior toward patients constitutes illegal/malpractice."},
+{id:195,cat:"ICF & Ethics",q:"Professional autonomy in PT encompasses:",o:["Hard work only","Patient safety only","Critical thinking only","All of the above"],a:3,e:"Professional autonomy = independent decision-making based on hard work, patient safety, critical thinking, and evidence-based practice."},
+{id:196,cat:"ICF & Ethics",q:"Main moral duty of a physical therapist is:",o:["Promote hospital interests","Protect employer privacy","Disclose patient autonomy","Respect the patient's dignity"],a:3,e:"The primary moral duty of a PT is respect for patient dignity, autonomy, and beneficence (do good, avoid harm)."},
+{id:197,cat:"ICF & Ethics",q:"Yellow flags in back pain assessment refer to:",o:["Neurological signs and symptoms","History of carcinoma","Bladder/bowel dysfunction","Psychosocial factors (anxiety, depression, fear-avoidance)"],a:3,e:"Yellow flags = psychosocial risk factors for chronic disability. Red flags = serious pathology indicators (cancer, fracture, cauda equina)."},
+{id:198,cat:"ICF & Ethics",q:"Prognosis in physiotherapy refers to:",o:["Tests and measures findings","Nature of the condition","Medical history findings","Predictable course of the condition and expected outcomes"],a:3,e:"Prognosis = prediction of optimal level of function expected and time frame for improvement based on examination findings."},
+{id:199,cat:"ICF & Ethics",q:"Evidence-based practice: the first step is:",o:["Critically appraising evidence","Integrating evidence into practice","Searching literature for studies","Identify problem and convert to specific answerable question"],a:3,e:"EBP process: 1) Formulate clinical question (PICO), 2) Search literature, 3) Critically appraise, 4) Apply, 5) Evaluate outcome."},
+
+// === PATHOLOGY ===
+{id:200,cat:"Pathology",q:"Vitamin D deficiency in pregnancy causes:",o:["Neural tube defects","Heart defects","Infantile rickets and bone deformities in newborn","Cleft palate"],a:2,e:"Vitamin D deficiency → impaired calcium/phosphate metabolism → rickets (bone deformities) in newborns. Also gestational diabetes risk."},
+{id:201,cat:"Pathology",q:"Growth hormone is secreted by:",o:["Thyroid gland","Adrenal gland","Pancreas","Anterior pituitary gland"],a:3,e:"Growth hormone (somatotropin) is secreted by the anterior pituitary gland. Excess → acromegaly. Deficiency → dwarfism."},
+{id:202,cat:"Pathology",q:"Raynaud's disease is characterized as:",o:["Unilateral with pain","Bilateral asymmetrical with cyanosis","Bilateral symmetrical vascular episodes","Unilateral with warmth"],a:2,e:"Raynaud's disease = bilateral symmetrical vasospasm triggered by cold/stress. Color: white → cyanotic/blue → red. Asymmetrical = Raynaud's phenomenon."},
+{id:203,cat:"Pathology",q:"Claudication pain characteristics:",o:["Constant pain at rest","Night pain, burning","Increases with walking, relieved by rest","Burning at night only"],a:2,e:"Claudication = calf/thigh pain triggered by walking (ischemia) that relieves with rest. Due to peripheral arterial disease."},
+{id:204,cat:"Pathology",q:"Delayed onset muscle soreness (DOMS) peaks at:",o:["During exercise","Immediately after","12–24 hours","24–72 hours after exercise"],a:3,e:"DOMS peaks 24–72 hours after unaccustomed exercise. Caused by micro-tears in muscle fibers + inflammation."},
+{id:205,cat:"Pathology",q:"An irreversible risk factor for coronary heart disease is:",o:["Smoking","Hypertension","Hyperlipidemia","Past history of peripheral vascular disease"],a:3,e:"Non-modifiable (irreversible) CHD risk factors: age, sex, family history, past history of PVD. Modifiable: smoking, HTN, DM, dyslipidemia."},
+{id:206,cat:"Pathology",q:"Burst fracture most commonly affects:",o:["Humerus","Talus","Scaphoid","Spine (vertebral body)"],a:3,e:"Burst fractures occur when axial loading shatters the vertebral body. Most common at thoracolumbar junction (T12-L1)."},
+{id:207,cat:"Pathology",q:"Osteomyelitis is most commonly caused by:",o:["Streptococcus","Pseudomonas","Staphylococcus aureus","E. coli"],a:2,e:"Staphylococcus aureus = most common organism in osteomyelitis (all forms). Causes infection and inflammation of bone/marrow."},
+{id:208,cat:"Pathology",q:"DEXA scan T-score of -2.5 or below indicates:",o:["Normal bone density","Osteopenia","Osteoporosis","Severe osteoporosis"],a:2,e:"WHO criteria: T-score above -1 = normal; -1 to -2.5 = osteopenia; -2.5 or below = osteoporosis."},
+{id:209,cat:"Pathology",q:"Exercise to maintain bone density in elderly:",o:["Aerobic exercise only","Aquatic exercise","Stretching","Progressive resistance/weight-bearing exercise"],a:3,e:"Weight-bearing and resistance exercise stimulates osteoblast activity and maintains bone mineral density in elderly."},
+{id:210,cat:"Pathology",q:"Lumbar canal stenosis: which posture decreases symptoms?",o:["Lumbar extension","Trunk lateral flexion","Lumbar rotation","Lumbar flexion (15°)"],a:3,e:"Lumbar flexion opens the spinal canal, reducing pressure on neural structures. Extension narrows the canal."},
+{id:211,cat:"Pathology",q:"Myositis ossificans develops most commonly at:",o:["Wrist and knee","Shoulder only","Hip and elbow","Ankle and shoulder"],a:2,e:"Most common sites: hip (brachialis/quadriceps) and elbow. Avoid passive stretch, massage, and heat in acute phase."},
+{id:212,cat:"Pathology",q:"Ankylosing spondylitis management focuses on:",o:["Strengthening only","Stretching only","Posture exercises and breathing","Aerobic fitness only"],a:2,e:"Ankylosing spondylitis: focus on POSTURE (prevent kyphosis), spinal extension exercises, and deep breathing exercises."},
+
+// === SCI & REHAB ===
+{id:213,cat:"SCI & Rehab",q:"C8 SCI: most appropriate mobility equipment:",o:["Motorized wheelchair","Manual wheelchair with sliding board","Walker only","Power wheelchair required"],a:1,e:"C8 SCI has full hand/wrist function (triceps intact). Manual wheelchair is achievable for independent mobility."},
+{id:214,cat:"SCI & Rehab",q:"Main cause of breathing ineffectiveness in upper thoracic/cervical SCI:",o:["Recurrent pneumonia","Paralysis of abdominals","Paralysis of diaphragm","Paralysis of intercostals"],a:3,e:"Upper thoracic (T1-T6) SCI → paralysis of intercostals → reduced respiratory efficiency and impaired cough."},
+{id:215,cat:"SCI & Rehab",q:"C5 SCI patient needs effective cough. Best method:",o:["Phrenic nerve stimulator","Glossopharyngeal breathing","Manual abdominal pressure by caregiver","Independent self-assisted cough"],a:2,e:"C5 SCI: diaphragm intact (C3-5) but abdominals paralyzed. Caregiver provides manual abdominal thrust during cough = assisted cough technique."},
+{id:216,cat:"SCI & Rehab",q:"Fracture-dislocation at L4-L5 results in:",o:["Spastic paraplegia","Flaccid quadriplegia","Cauda equina syndrome (flaccid paralysis)","Incomplete SCI only"],a:2,e:"L4-L5 = below conus medullaris → cauda equina injury → LMN signs: flaccid paralysis, areflexia, saddle anesthesia, sphincter dysfunction."},
+{id:217,cat:"SCI & Rehab",q:"Transfer for complete T4 paraplegic from wheelchair to mat:",o:["Squat pivot technique","Stand pivot technique","Back-out technique","Sliding board transfer"],a:3,e:"T4 complete paraplegic = no lower limb function. Sliding board transfer is the safest and most independent method."},
+{id:218,cat:"SCI & Rehab",q:"Pressure relief in SCI should be performed every:",o:["5–10 minutes","15–20 minutes","30 minutes","60 minutes"],a:1,e:"SCI patients must perform push-ups/weight shifts every 15–20 minutes to redistribute pressure and prevent decubitus ulcers."},
+{id:219,cat:"SCI & Rehab",q:"ASIA scale is used to assess:",o:["Balance in SCI","Spasticity in SCI","Pain in SCI","Neurological level and completeness of SCI"],a:3,e:"American Spinal Injury Association (ASIA) scale: classifies SCI completeness (A=complete to E=normal) and neurological level."},
+{id:220,cat:"SCI & Rehab",q:"Posterior hip dislocation position of the limb is:",o:["External rotation, abduction, extension","Internal rotation, flexion, adduction","External rotation, flexion, abduction","Neutral rotation, extension"],a:1,e:"Posterior hip dislocation: limb = shortened + adducted + internally rotated + slight flexion. Sciatic nerve often involved."},
+
+// === SPORTS & ORTHO ===
+{id:221,cat:"Sports & Ortho",q:"Terrible triad of the knee includes:",o:["LCL, lateral meniscus, patellar tendon","MCL, PCL, medial meniscus","MCL, ACL, medial meniscus","LCL, ACL, lateral meniscus"],a:2,e:"Terrible triad = medial collateral ligament (MCL) + anterior cruciate ligament (ACL) + medial meniscus injury."},
+{id:222,cat:"Sports & Ortho",q:"Sport hernia in a powerlifter causes pain in:",o:["Posterior hip only","Knee and thigh","Groin and lower abdomen","Back and buttock"],a:2,e:"Sports hernia = posterior abdominal wall weakness. Pain in groin + lower abdomen, worsened by coughing/sneezing/adduction against resistance."},
+{id:223,cat:"Sports & Ortho",q:"Proprioception training is primarily indicated for:",o:["Strengthening after injury","Cardiovascular fitness","Restoring joint stability/balance after ankle sprain","Pain management"],a:2,e:"Proprioception training restores joint position sense and neuromuscular control lost after ankle sprain, reducing re-injury risk."},
+{id:224,cat:"Sports & Ortho",q:"Chondromalacia patella presents with pain:",o:["Along medial joint line","In patellar tendon","Anterior/behind kneecap, worse going downstairs","Lateral joint line"],a:2,e:"Chondromalacia patella = softening/degeneration of patellofemoral cartilage. Pain: anterior/behind patella, worse stairs, squatting, prolonged sitting."},
+{id:225,cat:"Sports & Ortho",q:"Patellar tendinitis (jumper's knee) is most predisposed by:",o:["Walking","Running","Stair climbing","Jumping activities"],a:3,e:"Patellar tendinitis = overuse injury from repetitive jumping (basketball, volleyball). Tibial tubercle pain in adolescents = Osgood-Schlatter."},
+{id:226,cat:"Sports & Ortho",q:"Lateral ankle sprain mechanism is:",o:["Eversion and dorsiflexion","Dorsiflexion and abduction","Dorsiflexion and inversion","Plantarflexion and inversion"],a:3,e:"Lateral ankle sprain = plantarflexion + inversion (most common sports injury). Damages anterior talofibular ligament first."},
+{id:227,cat:"Sports & Ortho",q:"Grade 2 ankle sprain characteristics:",o:["Ligament stretched but intact, mild pain","Partial rupture, moderate swelling, inability to walk","Complete tear, extensive bleeding, inability to weight-bear","Mild swelling, no instability"],a:1,e:"Grade 2 = partial ligament rupture, moderate bleeding, more pain and swelling, some difficulty walking. Grade 1=stretch only, Grade 3=complete tear."},
+{id:228,cat:"Sports & Ortho",q:"Chondromalacia patella physiotherapy includes:",o:["Strengthening vastus lateralis + lateral patellar glide mobilization","Stretching quadriceps only","Isometric hip exercises only","Strengthening vastus medialis + lateral retinaculum stretching"],a:3,e:"Chondromalacia: strengthen VMO (vastus medialis oblique), stretch lateral retinaculum, patellar taping to centralize patella."},
+{id:229,cat:"Sports & Ortho",q:"Most appropriate initial management for severe knee pain (8/10) with swelling:",o:["TENS + rest + ice + compression + exercise","Heat + TENS + rest + compression","Protection + Rest + Ice + Compression + Elevation (PRICE)","Heat + exercise + rest + compression"],a:2,e:"PRICE (Protection, Rest, Ice, Compression, Elevation) = gold standard initial management for acute musculoskeletal injury."},
+{id:230,cat:"Sports & Ortho",q:"Medial collateral ligament (MCL) minimum protection phase rehabilitation goal:",o:["Decrease pain","Control edema","Normalize gait","Increase strength"],a:2,e:"MCL minimum protection phase: normalize gait pattern. Prior phases: pain control, ROM. Later phases: strength, agility."},
+{id:231,cat:"Sports & Ortho",q:"PCL reconstruction: main precaution during rehabilitation:",o:["Avoid walking","Avoid knee extension","Avoid excessive posterior shear force","Avoid excessive anterior shear force"],a:2,e:"PCL reconstruction: avoid excessive POSTERIOR shear force (hamstring curls, prone knee flexion in early stages)."},
+{id:232,cat:"Sports & Ortho",q:"Ruptured plantaris muscle: most likely presentation:",o:["Inability to walk indefinitely","Complete loss of plantarflexion","Sudden sharp calf pain during activity, resolves in 2 days","Foot drop"],a:2,e:"Plantaris rupture = sudden sharp pain in calf, quickly resolves. Small muscle → full recovery in days to weeks."},
+{id:233,cat:"Sports & Ortho",q:"Criteria to initiate active ROM after injury:",o:["Complete absence of pain","Absence of swelling","Stable joint","Non-constant pain"],a:2,e:"Stable joint is the primary criterion to initiate active ROM. Pain during movement is expected but should not worsen."},
+
+// === ANATOMY & PHYSIOLOGY ===
+{id:234,cat:"Anatomy & Physiology",q:"The coronal/frontal plane divides the body into:",o:["Left and right halves","Upper and lower halves","Anterior and posterior portions","Diagonal sections"],a:2,e:"Frontal/coronal plane = divides body front and back (anterior/posterior). Sagittal = left/right. Transverse = upper/lower."},
+{id:235,cat:"Anatomy & Physiology",q:"Flexor carpi radialis performs wrist:",o:["Flexion and adduction","Extension and abduction","Flexion and abduction","Extension and adduction"],a:2,e:"Flexor carpi radialis = wrist flexion + radial deviation (abduction). Flexor carpi ulnaris = wrist flexion + ulnar deviation."},
+{id:236,cat:"Anatomy & Physiology",q:"Which muscle compresses the cheeks?",o:["Mentalis","Frontalis","Buccinator","Corrugator"],a:2,e:"Buccinator = compresses the cheeks, important for chewing, sucking, and blowing. Innervated by CN VII (facial nerve)."},
+{id:237,cat:"Anatomy & Physiology",q:"Wrist flexion and abduction (radial deviation) is performed by:",o:["Flexor carpi ulnaris","Flexor digitorum profundus","Biceps brachii","Flexor carpi radialis"],a:3,e:"Flexor carpi radialis: wrist flexion + radial deviation (abduction). FCU: wrist flexion + ulnar deviation."},
+{id:238,cat:"Anatomy & Physiology",q:"When evaluating forearm muscles with elbow flexion in neutral (mid-prone) forearm position, which muscle is being tested?",o:["Anconeus","Biceps brachii","Brachioradialis","Flexor digitorum profundus"],a:2,e:"Brachioradialis = strongest in forearm neutral position. Biceps strongest in supination. Brachialis works in all positions."},
+{id:239,cat:"Anatomy & Physiology",q:"Serratus anterior is innervated by:",o:["Axillary nerve","Suprascapular nerve","Thoracodorsal nerve","Long thoracic nerve"],a:3,e:"Long thoracic nerve (C5-C7) innervates serratus anterior. Injury → winged scapula."},
+{id:240,cat:"Anatomy & Physiology",q:"Axillary nerve arises from:",o:["Lateral cord","Medial cord","Posterior cord","Brachial plexus trunk"],a:2,e:"Axillary nerve arises from the POSTERIOR cord (C5-C6). Supplies deltoid and teres minor."},
+{id:241,cat:"Anatomy & Physiology",q:"Ulnar nerve passes through the wrist in:",o:["Carpal tunnel","Anatomical snuffbox","Guyon's canal (canal of Guyon)","Radial groove"],a:2,e:"Ulnar nerve passes through Guyon's canal at the wrist (between hamate and pisiform). Compression here = ulnar neuropathy."},
+{id:242,cat:"Anatomy & Physiology",q:"Median nerve compression syndrome (carpal tunnel) presents with:",o:["Weakness of ring and little finger","Loss of wrist extension","Numbness in lateral 3½ fingers and weakness of thenar muscles","Claw hand deformity"],a:2,e:"Carpal tunnel: median nerve → numbness/tingling in thumb, index, middle, lateral half ring finger + weak opponens/APB."},
+{id:243,cat:"Anatomy & Physiology",q:"Which nerve is compressed in carpal tunnel syndrome?",o:["Ulnar","Radial","Axillary","Median"],a:3,e:"Carpal tunnel = median nerve compression at the wrist under the flexor retinaculum."},
+{id:244,cat:"Anatomy & Physiology",q:"Abductor pollicis brevis weakness indicates injury to:",o:["Ulnar nerve","Radial nerve","Musculocutaneous nerve","Median nerve"],a:3,e:"Abductor pollicis brevis = recurrent branch of median nerve. Weakness = median nerve injury (carpal tunnel or proximal)."},
+{id:245,cat:"Anatomy & Physiology",q:"Long thoracic nerve innervates:",o:["Teres major","Infraspinatus","Subscapularis","Serratus anterior"],a:3,e:"Long thoracic nerve (C5-C7) innervates serratus anterior exclusively. Injury → scapular winging."},
+{id:246,cat:"Anatomy & Physiology",q:"Musculocutaneous nerve injury causes weakness of:",o:["Wrist extensors","Elbow extension and wrist drop","Elbow flexion and forearm supination","Intrinsic hand muscles"],a:2,e:"Musculocutaneous nerve (C5-C6): biceps brachii, brachialis, coracobrachialis. Injury → weak elbow flexion + supination."},
+{id:247,cat:"Anatomy & Physiology",q:"Sinoatrial (SA) node is located in the:",o:["Left atrium","Left ventricle","Posterior surface right ventricle","Top of right atrium"],a:3,e:"SA node = natural pacemaker, located at the junction of the superior vena cava and right atrium (top of right atrium)."},
+{id:248,cat:"Anatomy & Physiology",q:"Hyaline cartilage receives nutrition from:",o:["Blood vessels","Nerve supply","Periosteum","Synovial fluid"],a:3,e:"Hyaline cartilage is avascular and aneural. Receives nutrients by diffusion from synovial fluid and subchondral blood."},
+{id:249,cat:"Anatomy & Physiology",q:"Ruffini end organs are:",o:["Rapidly adapting touch receptors","Detect change in muscle length","Detect change in muscle tension","Slowly adapting receptors detecting sustained pressure and skin stretch"],a:3,e:"Ruffini corpuscles = slowly adapting mechanoreceptors in dermis/subcutaneous tissue. Detect sustained pressure, skin stretch, finger position."},
+{id:250,cat:"Anatomy & Physiology",q:"Golgi tendon organs detect:",o:["Muscle length","Rate of change in muscle length","Velocity of movement","Muscle tension/force"],a:3,e:"GTO = slowly adapting, detects changes in muscle TENSION. Located in musculotendinous junction. Ib afferents. Inhibitory reflex."},
+{id:251,cat:"Anatomy & Physiology",q:"Pacinian corpuscles are:",o:["Slowly adapting, detect sustained pressure","Detect muscle length changes","Rapidly adapting, detect acceleration/deceleration and high-frequency vibration","Detect temperature changes"],a:2,e:"Pacinian corpuscles = rapidly adapting deep pressure receptors detecting acceleration/deceleration and high-frequency vibration (250 Hz)."},
+{id:252,cat:"Anatomy & Physiology",q:"Alpha motor neurons initiate:",o:["Gamma fiber activity","Muscle contraction (extrafusal fibers)","Sensory transduction","Reflexes only"],a:1,e:"Alpha motor neurons (large, fast) innervate extrafusal muscle fibers and initiate voluntary contraction. Gamma innervate intrafusal spindle fibers."},
+{id:253,cat:"Anatomy & Physiology",q:"Sarcolemma refers to:",o:["Myosin filament","Actin filament","Outer membrane of muscle fiber (cell membrane)","Connective tissue surrounding fascicle"],a:2,e:"Sarcolemma = cell membrane of the muscle fiber. Epimysium = covers whole muscle. Perimysium = covers fascicle. Endomysium = covers fiber."},
+{id:254,cat:"Anatomy & Physiology",q:"Which muscle performs shoulder extension, internal rotation, and adduction?",o:["Teres minor","Infraspinatus","Supraspinatus","Latissimus dorsi"],a:3,e:"Latissimus dorsi = extension + internal rotation + adduction of shoulder. Also used in swimming (primary muscle)."},
+{id:255,cat:"Anatomy & Physiology",q:"Sartorius performs which hip movements?",o:["Hip abduction + internal rotation","Hip adduction + extension","Hip flexion + abduction + external rotation","Hip extension + internal rotation"],a:2,e:"Sartorius = hip flexion + abduction + EXTERNAL rotation + knee flexion. Called 'tailor's muscle' (cross-legged position)."},
+{id:256,cat:"Anatomy & Physiology",q:"Tensor fascia latae (TFL) performs:",o:["Hip extension + external rotation","Hip adduction + knee extension","Hip flexion + abduction + internal rotation","Hip adduction + internal rotation"],a:2,e:"TFL = hip flexion + abduction + INTERNAL rotation. Also tightens the iliotibial band."},
+{id:257,cat:"Anatomy & Physiology",q:"Diaphragm is innervated by the phrenic nerve from:",o:["C1-C2","C2-C3","C3-C4-C5","T1-T2"],a:2,e:"'C3, C4, C5 keeps the diaphragm alive' — phrenic nerve origin. SCI above C3 = complete ventilator dependence."},
+{id:258,cat:"Anatomy & Physiology",q:"Pyramidal tract (corticospinal) main decussation occurs at:",o:["Pons","Dura mater","Gray matter","Medulla oblongata"],a:3,e:"Pyramidal decussation occurs at the caudal medulla oblongata (medullary pyramids). ~80–85% fibers cross to contralateral side."},
+{id:259,cat:"Anatomy & Physiology",q:"First-class lever example in the human body:",o:["Gastrocnemius/soleus (tip-toe)","Biceps brachii","Brachioradialis","Atlantooccipital joint (head balance)"],a:3,e:"1st class lever: fulcrum between force and resistance (like seesaw). Atlantooccipital joint: axis between skull (resistance) and neck extensors (force)."},
+{id:260,cat:"Anatomy & Physiology",q:"Anterior pelvic tilt with increased lumbar lordosis is caused by tightness of:",o:["Hamstrings","Gluteus maximus","Iliopsoas (hip flexors)","Ankle plantarflexors"],a:2,e:"Tight iliopsoas → pulls pelvis anteriorly → lumbar lordosis. Thomas test identifies this. Stretching iliopsoas is the intervention."},
+{id:261,cat:"Anatomy & Physiology",q:"Number of joints and bones in the foot and ankle:",o:["20 bones, 25 joints","26 bones, 33 joints","28 bones, 30 joints","24 bones, 28 joints"],a:1,e:"The foot and ankle contain 26 bones and 33 joints (including all toe joints)."},
+{id:262,cat:"Anatomy & Physiology",q:"Diurnal signs and symptoms are recorded over what period?",o:["12 hours","24 hours","36 hours","48 hours"],a:3,e:"Diurnal variation in signs/symptoms (stiffness, pain patterns) is assessed over 48 hours to detect morning stiffness vs end-of-day fatigue patterns."},
+{id:263,cat:"Anatomy & Physiology",q:"The most appropriate position for stretching the radial nerve is:",o:["Shoulder elevation + elbow flexion + wrist extension + supination","Shoulder depression + abduction + elbow extension + lateral rotation + supination","Shoulder depression + slight abduction + elbow extension + medial rotation + pronation + wrist flexion","Shoulder abduction + elbow flexion + pronation"],a:2,e:"Radial nerve ULTT (neural tension test): shoulder depression, slight abduction, elbow extension, medial rotation, pronation, ulnar deviation/wrist flexion."},
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let mode='practice', selCat='all', session=[], answers=[], idx=0;
+let bookmarks=JSON.parse(localStorage.getItem('ks_bm')||'[]');
+let timerInt=null, timeLeft=0;
+
+function updateHomeStats(){
+  document.getElementById('qs-stat').textContent=Q.length+'+';
+  document.getElementById('att-stat').textContent=localStorage.getItem('ks_att')||'0';
+  const b=localStorage.getItem('ks_best');
+  document.getElementById('best-stat').textContent=b?b+'%':'—';
+}
+
+function selectMode(el,m){mode=m;document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected')}
+function filterCat(el){selCat=el.dataset.cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+
+function startQuiz(){
+  let pool=[...Q];
+  if(selCat!=='all') pool=pool.filter(q=>q.cat===selCat);
+  if(mode==='bookmarks'){pool=Q.filter(q=>bookmarks.includes(q.id));if(!pool.length){toast('No bookmarks yet! Bookmark questions first.');return;}}
+  if(!pool.length){toast('No questions for that filter.');return;}
+  const n=mode==='flash'?Math.min(10,pool.length):Math.min(parseInt(document.getElementById('q-count').value),pool.length);
+  session=shuffle([...pool]).slice(0,n);
+  answers=new Array(n).fill(null);
+  idx=0;
+  clearTimer();
+  if(mode==='exam'||mode==='flash'){startTimer(mode==='flash'?30*n:90*n);}
+  else{document.getElementById('timer-disp').textContent='—';}
+  showScreen('quiz');
+  renderQ();
+  localStorage.setItem('ks_att',(parseInt(localStorage.getItem('ks_att')||'0')+1).toString());
+}
+
+function renderQ(){
+  const q=session[idx];
+  document.getElementById('ctag').textContent=q.cat;
+  document.getElementById('qnuml').textContent=`Question ${idx+1} of ${session.length}`;
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('qcounter').textContent=`Q ${idx+1} / ${session.length}`;
+  document.getElementById('pfill').style.width=((idx+1)/session.length*100)+'%';
+  const grid=document.getElementById('opts');grid.innerHTML='';
+  const L=['A','B','C','D','E'];
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="opt-ltr">${L[i]}</span>${o}`;
+    b.onclick=()=>pickAnswer(i);grid.appendChild(b);
+  });
+  document.getElementById('expbox').className='exp-box';
+  document.getElementById('expbox').textContent='';
+  document.getElementById('fb').textContent='';
+  document.getElementById('prev-btn').disabled=idx===0;
+  document.getElementById('next-btn').textContent=idx===session.length-1?'Finish ✓':'Next →';
+  const bb=document.getElementById('bm-btn');
+  bb.className='bm-btn'+(bookmarks.includes(q.id)?' bm':'');
+  if(answers[idx]!==null) revealAnswer(answers[idx],false);
+}
+
+function pickAnswer(i){
+  if(answers[idx]!==null) return;
+  answers[idx]=i;
+  if(mode==='exam'||mode==='flash'){
+    document.querySelectorAll('.opt')[i].classList.add('selected');
+    document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+    document.getElementById('fb').textContent='Answer recorded.';
+  } else {revealAnswer(i,true);}
+}
+
+function revealAnswer(chosen,animate){
+  const q=session[idx];
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a) b.classList.add('correct');
+    if(i===chosen&&chosen!==q.a) b.classList.add('wrong');
+  });
+  if(mode!=='exam'&&mode!=='flash'){
+    const eb=document.getElementById('expbox');
+    eb.textContent='💡 '+(q.e||'Refer to your study materials for this topic.');
+    eb.classList.add('show');
+  }
+  const fb=document.getElementById('fb');
+  if(mode!=='exam'){
+    fb.textContent=chosen===q.a?'✅ Correct!':'❌ Incorrect';
+    fb.style.color=chosen===q.a?'var(--success)':'var(--danger)';
+  }
+}
+
+function nextQ(){if(idx<session.length-1){idx++;renderQ();}else endQuiz();}
+function prevQ(){if(idx>0){idx--;renderQ();}}
+function endEarly(){if(confirm('End session now?')) endQuiz();}
+
+function endQuiz(){
+  clearTimer();
+  let cor=0,wr=0,sk=0;const cm={};
+  session.forEach((q,i)=>{
+    if(!cm[q.cat]) cm[q.cat]={c:0,t:0};
+    cm[q.cat].t++;
+    const a=answers[i];
+    if(a===null) sk++;
+    else if(a===q.a){cor++;cm[q.cat].c++;}
+    else wr++;
+  });
+  const pct=Math.round(cor/session.length*100);
+  const prev=parseInt(localStorage.getItem('ks_best')||'0');
+  if(pct>prev) localStorage.setItem('ks_best',pct.toString());
+  document.getElementById('rc').textContent=cor;
+  document.getElementById('rw').textContent=wr;
+  document.getElementById('rs').textContent=sk;
+  document.getElementById('spct').textContent=pct+'%';
+  const circ=2*Math.PI*56, offset=circ-(pct/100)*circ;
+  const rf=document.getElementById('ring-fill');
+  rf.style.strokeDasharray=circ;
+  rf.style.stroke=pct>=70?'url(#rg)':pct>=50?'#fbbf24':'#f87171';
+  setTimeout(()=>rf.style.strokeDashoffset=offset,100);
+  let g,s;
+  if(pct>=85){g='🏆 Outstanding!';s='You are exam-ready. Keep it up!';}
+  else if(pct>=70){g='✅ Pass';s='Good work! Review missed topics for a higher score.';}
+  else if(pct>=50){g='⚠️ Needs Improvement';s='Review the incorrect topics before retrying.';}
+  else{g='❌ Keep Studying';s='Focus on weak areas and retry. You can do it!';}
+  document.getElementById('grade-text').textContent=g;
+  document.getElementById('grade-sub').textContent=s;
+  const cats=['#00d4aa','#3b82f6','#a78bfa','#f472b6','#fbbf24','#34d399','#fb923c','#60a5fa','#c084fc','#f87171','#84cc16','#38bdf8'];
+  const cbd=document.getElementById('cat-bd');
+  cbd.innerHTML='<div class="rev-title">📊 Performance by Topic</div>';
+  let ci=0;
+  Object.entries(cm).forEach(([cat,d])=>{
+    const p=Math.round(d.c/d.t*100);
+    const col=cats[ci%cats.length];ci++;
+    cbd.innerHTML+=`<div class="cat-row"><span class="cat-nm">${cat}</span><div class="cat-bw"><div class="cat-bf" style="width:${p}%;background:${col}"></div></div><span class="cat-pc">${p}%</span></div>`;
+  });
+  const wl=document.getElementById('wrong-list');wl.innerHTML='';
+  session.forEach((q,i)=>{
+    const a=answers[i];
+    if(a!==null&&a!==q.a){
+      wl.innerHTML+=`<div class="rev-item"><div class="rev-hdr"><div class="rev-dot" style="background:var(--danger)"></div><div class="rev-q">${q.q}</div></div><div class="rev-ans">Your answer: <span style="color:var(--danger)">${q.o[a]}</span> &nbsp;|&nbsp; Correct: <span>${q.o[q.a]}</span></div>${q.e?`<div class="rev-ans" style="margin-top:.2rem;font-style:italic">${q.e}</div>`:''}</div>`;
+    }
+  });
+  if(!wl.innerHTML) wl.innerHTML='<div style="color:var(--success);font-size:.88rem;padding:.5rem 0">🎉 No incorrect answers!</div>';
+  updateHomeStats();
+  showScreen('results');
+}
+
+function retrySame(){
+  answers=new Array(session.length).fill(null);
+  idx=0;session=shuffle([...session]);
+  if(mode==='exam'||mode==='flash') startTimer(mode==='flash'?30*session.length:90*session.length);
+  showScreen('quiz');renderQ();
+}
+
+// Timer
+function startTimer(s){clearTimer();timeLeft=s;updateTimer();timerInt=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearTimer();endQuiz();}},1000);}
+function clearTimer(){clearInterval(timerInt);timerInt=null;}
+function updateTimer(){const td=document.getElementById('timer-disp');const m=Math.floor(timeLeft/60);const s=timeLeft%60;td.textContent=`${m}:${s.toString().padStart(2,'0')}`;td.className='timer'+(timeLeft<=30?' urgent':'');}
+
+// Bookmarks
+function toggleBM(){
+  const q=session[idx];const i=bookmarks.indexOf(q.id);
+  if(i===-1){bookmarks.push(q.id);toast('🔖 Bookmarked!');}
+  else{bookmarks.splice(i,1);toast('Bookmark removed.');}
+  localStorage.setItem('ks_bm',JSON.stringify(bookmarks));
+  document.getElementById('bm-btn').className='bm-btn'+(bookmarks.includes(q.id)?' bm':'');
+}
+function viewBM(){
+  const bl=document.getElementById('bm-list');bl.innerHTML='';
+  const bqs=Q.filter(q=>bookmarks.includes(q.id));
+  document.getElementById('bm-count').textContent=bqs.length;
+  if(!bqs.length){bl.innerHTML='<p style="color:var(--muted);font-size:.85rem">No bookmarks yet.</p>';document.getElementById('bm-modal').classList.add('show');return;}
+  bqs.forEach(q=>{bl.innerHTML+=`<div style="padding:.7rem;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text)">${q.cat}: ${q.q.substring(0,80)}...</div>`;});
+  document.getElementById('bm-modal').classList.add('show');
+}
+function startBMQuiz(){closeBM();mode='practice';selCat='all';const pool=Q.filter(q=>bookmarks.includes(q.id));if(!pool.length){toast('No bookmarks!');return;}session=shuffle([...pool]);answers=new Array(session.length).fill(null);idx=0;clearTimer();showScreen('quiz');renderQ();}
+function closeBM(){document.getElementById('bm-modal').classList.remove('show');}
+
+// Utilities
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='home') updateHomeStats();}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+// Init
+updateHomeStats();
+</script>
+</body>
+</html>
